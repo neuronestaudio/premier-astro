@@ -437,3 +437,29 @@ html.pmd-intro-on body{overflow:hidden}
 @keyframes pmdNavLine{from{background-position:-40% 0}to{background-position:140% 0}}
 @media (prefers-reduced-motion:reduce){#root nav.pmdh::after{animation:none;background-position:50% 0}}
 @media (min-width:768px){#root nav.pmdh::after{left:50%;right:auto;width:min(1120px,calc(100% - 32px));transform:translateX(-50%);bottom:-4px;height:1px}}
+
+/* ===== Logo intro, smoothed (3 Dec 2026): same steps, same ~1.5 s.
+   - one soft ease-out curve everywhere, steps overlap so nothing starts/stops abruptly
+   - blue slashes glow up once and settle (no on/off flicker)
+   - lighter blurs, GPU-friendly (will-change), no live backdrop blur over the playing video
+   - fade-out is opacity only ===== */
+.pmd-intro{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  background:radial-gradient(ellipse 60% 45% at 50% 48%,rgba(57,114,253,.10),transparent 70%),rgba(8,11,22,.94)!important;
+  transition:opacity .45s cubic-bezier(.4,0,.2,1),visibility .45s!important}
+.pmd-intro.done{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.pmd-intro__in{transition:opacity .45s cubic-bezier(.4,0,.2,1),transform .45s cubic-bezier(.4,0,.2,1)!important;will-change:opacity,transform}
+.pmd-intro.done .pmd-intro__in{filter:none!important;transform:scale(.98)!important}
+.pmd-intro__word{filter:blur(8px);transform:scale(1.04);will-change:opacity,filter,transform;
+  animation:piWord .5s cubic-bezier(.22,1,.36,1) forwards .05s!important}
+.pi-blue{animation:piBlueSoft .9s cubic-bezier(.4,0,.2,1) forwards .3s!important;will-change:opacity}
+@keyframes piBlueSoft{0%{opacity:0}45%{opacity:1}100%{opacity:.85}}
+.pi-edge{animation:piEdgeSoft .8s cubic-bezier(.45,0,.25,1) forwards .35s!important;will-change:background-position,opacity}
+@keyframes piEdgeSoft{0%{opacity:0;background-position:-60% 0}15%{opacity:1}85%{opacity:1}100%{opacity:0;background-position:160% 0}}
+.pmd-intro__line{animation:piLine .45s cubic-bezier(.22,1,.36,1) forwards .3s!important}
+.pmd-intro__tag{animation:piWrite .55s cubic-bezier(.22,1,.36,1) forwards .42s!important}
+.pmd-intro__place span{filter:blur(3px);transform:translateY(6px);will-change:opacity,transform;
+  animation:piCharSoft .5s cubic-bezier(.22,1,.36,1) forwards!important;animation-delay:calc(.6s + var(--i) * .015s)!important}
+@keyframes piCharSoft{0%{opacity:0;transform:translateY(6px);filter:blur(3px);color:#cfd6dc}
+  60%{opacity:1;transform:none;filter:blur(0);color:#6b9bff}100%{opacity:1;transform:none;filter:blur(0);color:#cfd6dc}}
+.pmd-intro__place::after{animation:piUnder .45s cubic-bezier(.22,1,.36,1) forwards .95s!important}
+.pmd-intro{background:radial-gradient(ellipse 60% 45% at 50% 48%,rgba(57,114,253,.12),transparent 70%),#080B16!important}

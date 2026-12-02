@@ -51,7 +51,7 @@
       if (done) return; done = true;
       intro.classList.add('done');
       document.documentElement.classList.remove('pmd-intro-on');
-      setTimeout(function () { if (intro.parentNode) intro.parentNode.removeChild(intro); }, 500);
+      setTimeout(function () { if (intro.parentNode) intro.parentNode.removeChild(intro); }, 600);
     }
     setTimeout(finish, 1500);
     intro.addEventListener('click', finish);
