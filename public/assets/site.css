@@ -371,3 +371,27 @@ html.pmd-intro-on body{overflow:hidden}
   .pmd-pk__card{aspect-ratio:4/4.6}
   .pmd-pk__title{font-size:1.25rem}
 }
+
+/* ===== Section backgrounds: hex + rotating line/dot/grid patterns with a soft blue glow,
+   as on the Luxury and headlight sites (2 Dec 2026). Markup: <div class="pmd-pat"> at the top of each homepage section. ===== */
+#root section:has(> .pmd-pat){position:relative;isolation:isolate}
+.pmd-pat{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.pmd-pat::before{content:"";position:absolute;inset:0;background:var(--hp);opacity:.45;-webkit-mask:var(--hm);mask:var(--hm)}
+.pmd-pat::after{content:"";position:absolute;inset:0;background:var(--hg);z-index:-1}
+#root section.pmd-svc-section::before,#root section.pmd-svc-section::after{display:none!important}
+.pmd-pat--1{--hp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34.641' height='60' viewBox='0 0 34.641 60'%3E%3Cpath d='M32.74 11.10 L32.74 28.90 L17.32 37.80 L1.91 28.90 L1.91 11.10 L17.32 2.20Z M15.42 41.10 L15.42 58.90 L0.00 67.80 L-15.42 58.90 L-15.42 41.10 L-0.00 32.20Z M50.06 41.10 L50.06 58.90 L34.64 67.80 L19.23 58.90 L19.23 41.10 L34.64 32.20Z M15.42 -18.90 L15.42 -1.10 L0.00 7.80 L-15.42 -1.10 L-15.42 -18.90 L-0.00 -27.80Z M50.06 -18.90 L50.06 -1.10 L34.64 7.80 L19.23 -1.10 L19.23 -18.90 L34.64 -27.80Z M32.74 71.10 L32.74 88.90 L17.32 97.80 L1.91 88.90 L1.91 71.10 L17.32 62.20Z' fill='%233b72fd' fill-opacity='.10' stroke='%233b72fd' stroke-opacity='.75' stroke-width='1'/%3E%3C/svg%3E") 0 0/34.641px 60px}
+.pmd-pat--2{--hp:repeating-linear-gradient(115deg,transparent 0 26px,rgba(59,114,253,.75) 26px 27px)}
+.pmd-pat--3{--hp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12' viewBox='0 0 28 12'%3E%3Crect x='2' y='5' width='18' height='2' rx='1' fill='%233b72fd'/%3E%3C/svg%3E") 0 0/28px 12px}
+.pmd-pat--4{--hp:radial-gradient(rgba(59,114,253,.75) 1.3px,transparent 1.8px) 0 0/22px 22px}
+.pmd-pat--5{--hp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34.641' height='60' viewBox='0 0 34.641 60'%3E%3Cpath d='M32.74 11.10 L32.74 28.90 L17.32 37.80 L1.91 28.90 L1.91 11.10 L17.32 2.20Z M15.42 41.10 L15.42 58.90 L0.00 67.80 L-15.42 58.90 L-15.42 41.10 L-0.00 32.20Z M50.06 41.10 L50.06 58.90 L34.64 67.80 L19.23 58.90 L19.23 41.10 L34.64 32.20Z M15.42 -18.90 L15.42 -1.10 L0.00 7.80 L-15.42 -1.10 L-15.42 -18.90 L-0.00 -27.80Z M50.06 -18.90 L50.06 -1.10 L34.64 7.80 L19.23 -1.10 L19.23 -18.90 L34.64 -27.80Z M32.74 71.10 L32.74 88.90 L17.32 97.80 L1.91 88.90 L1.91 71.10 L17.32 62.20Z' fill='%233b72fd' fill-opacity='.10' stroke='%233b72fd' stroke-opacity='.75' stroke-width='1'/%3E%3C/svg%3E") 0 0/34.641px 60px}
+.pmd-pat--6{--hp:linear-gradient(rgba(59,114,253,.75) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(59,114,253,.75) 1px,transparent 1px) 0 0/44px 44px}
+.pmd-pat--7{--hp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='24' viewBox='0 0 40 24'%3E%3Cpath d='M0 18 L20 6 L40 18' fill='none' stroke='%233b72fd' stroke-width='1.2'/%3E%3C/svg%3E") 0 0/40px 24px}
+.pmd-pat--8{--hp:repeating-linear-gradient(45deg,transparent 0 14px,rgba(59,114,253,.55) 14px 15px),repeating-linear-gradient(-45deg,transparent 0 14px,rgba(59,114,253,.55) 14px 15px)}
+.pmd-patm--1{--hm:radial-gradient(ellipse 60% 75% at 88% 12%,#000 0%,rgba(0,0,0,.35) 45%,transparent 75%);--hg:radial-gradient(ellipse 60% 70% at 88% 10%,rgba(37,99,235,.16),transparent 70%)}
+.pmd-patm--2{--hm:linear-gradient(90deg,#000 0%,rgba(0,0,0,.4) 22%,transparent 45%);--hg:radial-gradient(ellipse 55% 70% at 0% 55%,rgba(37,99,235,.14),transparent 70%)}
+.pmd-patm--3{--hm:radial-gradient(ellipse 55% 70% at 92% 92%,#000 0%,rgba(0,0,0,.35) 45%,transparent 75%);--hg:radial-gradient(ellipse 60% 70% at 92% 95%,rgba(37,99,235,.16),transparent 70%)}
+.pmd-patm--4{--hm:radial-gradient(ellipse 80% 45% at 50% 0%,#000 0%,rgba(0,0,0,.35) 50%,transparent 80%);--hg:radial-gradient(ellipse 60% 70% at 50% 0%,rgba(37,99,235,.15),transparent 70%)}
+
+/* package cards: blue glow */
+.pmd-pk__card{border-color:rgba(59,114,253,.55)!important;box-shadow:0 0 0 1px rgba(59,114,253,.25),0 0 26px -2px rgba(37,99,235,.45),0 24px 50px -28px rgba(0,0,0,.9)!important}
+.pmd-pk__card:hover{border-color:rgba(91,140,255,.9)!important;box-shadow:0 0 0 1px rgba(91,140,255,.5),0 0 44px 2px rgba(37,99,235,.6),0 30px 60px -26px rgba(37,99,235,.55)!important}
