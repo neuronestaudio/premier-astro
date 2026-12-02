@@ -343,3 +343,9 @@ html.pmd-intro-on body{overflow:hidden}
 @media (max-width:767px){#root section.pmd-hero .pmd-hero-ctas a{height:48px!important;padding:0 22px!important}}
 #root section.pmd-hero .pmd-hero-ctas a[style*="display: none"]{display:none!important}
 @media (max-width:767px){#root section.pmd-hero .pmd-hero-ctas a{width:62%!important;min-width:0!important}}
+
+/* ===== Blue back in, Luxury-style: blue eyebrow, blue italic second line (light slash still passes) ===== */
+.pmd-eyebrow{color:#3b72fd!important}
+#root section.pmd-hero h1 .pmd-h-l2{
+  background-image:linear-gradient(110deg,#3b72fd 0%,#3b72fd 46%,#8fb0ff 48.2%,#e3ebff 50%,#8fb0ff 51.8%,#3b72fd 54%,#3b72fd 100%)!important;
+  filter:drop-shadow(0 0 16px rgba(37,99,235,.3))!important}
