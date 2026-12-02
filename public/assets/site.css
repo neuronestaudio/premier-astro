@@ -140,31 +140,26 @@
 .pmd-hub-card h3 { font-size: 1.15rem; font-weight: 700; margin: 0 0 8px; color: #fff; }
 .pmd-hub-card p { margin: 0; color: rgba(255,255,255,.62); font-size: .95rem; line-height: 1.55; }
 
-/* ---------- Mobile sticky bar (Call / Instagram / Book) ----------
-   Phones only. Brand-blue metallic gradient with a light top edge, mirroring
-   the Glossed Out gold bar. body gets matching bottom padding so the footer
-   never sits under it. */
+/* ---------- Mobile sticky bar (Call now / Book now) ----------
+   Phones only. Two buttons on a dark strip, like the Luxury site. body gets
+   matching bottom padding so the footer never sits under it. */
 .pmd-mbar { display: none; }
 @media (max-width: 768px) {
   .pmd-mbar {
-    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-    padding-bottom: env(safe-area-inset-bottom);
-    background: linear-gradient(135deg, #6B9BFF 0%, #3B7BFF 30%, hsl(var(--primary)) 62%, #1A3FB8 100%);
-    border-top: 1px solid rgba(160, 196, 255, .7);
-    box-shadow: 0 -8px 26px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .35);
+    display: flex; gap: 12px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+    background: rgba(8, 11, 22, .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, .08);
   }
   .pmd-mbar a {
-    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-    min-height: 76px; padding: 12px 4px; color: #fff; text-decoration: none;
-    font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-    text-shadow: 0 1px 2px rgba(8, 11, 22, .35);
+    flex: 1; display: flex; align-items: center; justify-content: center; height: 54px; border-radius: 8px;
+    color: #fff; text-decoration: none; font-size: 15px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
     transition: background .18s ease, transform .12s ease;
   }
-  .pmd-mbar a svg { width: 24px; height: 24px; }
-  .pmd-mbar a + a { border-left: 1px solid rgba(8, 11, 22, .22); }
-  .pmd-mbar a:hover { background: rgba(255, 255, 255, .1); }
-  .pmd-mbar a:active { transform: scale(.96); }
-  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .pmd-mbar .pmd-mbar__call { background: #05070d; border: 2px solid rgba(255, 255, 255, .22); }
+  .pmd-mbar .pmd-mbar__book { background: hsl(var(--primary)); border: 2px solid hsl(var(--primary)); box-shadow: 0 8px 22px -8px rgba(37, 99, 235, .8); }
+  .pmd-mbar a:active { transform: scale(.97); }
+  body { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
   #pmd-mdrawer:not([hidden]) ~ .pmd-mbar { display: none; }
 }
 
@@ -242,8 +237,23 @@ html.pmd-intro-on body{overflow:hidden}
   animation:pmdBlueSweep 4s ease-in-out infinite!important}
 @keyframes pmdBlueSweep{0%,15%{background-position:100% 0}80%,100%{background-position:0% 0}}
 @media (prefers-reduced-motion:reduce){#root section.pmd-hero h1 .pmd-hero-mono{animation:none!important;background-position:50% 0!important}}
-/* phones: hero heading sits at the top, centred */
+
+/* ===== Homepage hero laid out like the Luxury site (2 Dec 2026) ===== */
+.pmd-eyebrow{margin:0 0 18px;font-size:.85rem;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:#01baff}
+#root section.pmd-hero h1.pmd-hero-h1{max-width:none;line-height:1}
+#root section.pmd-hero h1 .pmd-h-l2{font-style:italic;
+  background-image:linear-gradient(100deg,#01baff 0%,#01baff 38%,#7fd8ff 45%,#e6f8ff 50%,#7fd8ff 55%,#01baff 62%,#01baff 100%)!important;
+  filter:drop-shadow(0 0 18px rgba(1,186,255,.35));animation-delay:.6s!important}
 @media (max-width:767px){
-  #root section.pmd-hero{align-items:flex-start!important;padding-top:112px!important}
-  #root section.pmd-hero > .container{margin-top:0!important}
+  /* blue light line under the header, like Luxury */
+  #root nav.pmdh::after{content:"";position:absolute;left:55%;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,#01baff 60%,#01baff);box-shadow:0 0 10px rgba(1,186,255,.8)}
+  #root section.pmd-hero{min-height:calc(100svh - 78px)!important;align-items:center!important;padding-top:96px!important;padding-bottom:40px!important}
+  #root section.pmd-hero > .container{margin-top:0!important;margin-bottom:0!important}
+  .pmd-eyebrow{font-size:.64rem;letter-spacing:.15em;margin-bottom:16px;white-space:nowrap}
+  #root section.pmd-hero h1 .pmd-hero-mono{font-size:clamp(40px,11.5vw,54px)!important}
+  #root section.pmd-hero h1.pmd-hero-h1{margin-bottom:34px!important}
+  #root section.pmd-hero .pmd-hero-ctas{align-items:center;gap:16px}
+  #root section.pmd-hero .pmd-hero-ctas a{flex:none!important;width:78%!important;max-width:320px!important;height:58px!important;font-size:15px!important;font-weight:800!important;letter-spacing:.16em;text-transform:uppercase;border-radius:8px!important}
+  #root section.pmd-hero .pmd-hero-ctas a[href^="tel:"]{background:rgba(5,7,13,.55)!important;border:2px solid rgba(255,255,255,.3)!important}
+  #root section.pmd-hero .pmd-hero-modes,#root section.pmd-hero .pmd-social-hero{display:none!important}
 }
