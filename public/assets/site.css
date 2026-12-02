@@ -419,3 +419,13 @@ html.pmd-intro-on body{overflow:hidden}
 .pmd-ring{padding:3px;background:conic-gradient(from var(--pring),transparent 0deg,transparent 210deg,rgba(59,114,253,.4) 270deg,#3b72fd 325deg,#e3ebff 348deg,#ffffff 354deg,transparent 360deg);filter:drop-shadow(0 0 4px #3b72fd) drop-shadow(0 0 10px rgba(59,114,253,.9))}
 /* steady glow removed (2 Dec 2026) — cards keep a plain thin edge and the running light */
 .pmd-pk__card,.pmd-pk__card:hover{border-color:rgba(255,255,255,.08)!important;box-shadow:0 24px 50px -28px rgba(0,0,0,.9)!important}
+
+/* packages: moving light removed; a slight steady blue glow instead */
+.pmd-ring{display:none!important}
+.pmd-pk__card{border-color:rgba(59,114,253,.35)!important;box-shadow:0 0 18px -4px rgba(37,99,235,.35),0 24px 50px -28px rgba(0,0,0,.9)!important}
+.pmd-pk__card:hover{border-color:rgba(59,114,253,.55)!important;box-shadow:0 0 24px -4px rgba(37,99,235,.45),0 30px 60px -26px rgba(0,0,0,.9)!important}
+
+/* before & after: same full-height hex as Our Services (replaces the slanted lines) */
+#results > .pmd-pat{--hp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34.641' height='60' viewBox='0 0 34.641 60'%3E%3Cpath d='M32.74 11.10 L32.74 28.90 L17.32 37.80 L1.91 28.90 L1.91 11.10 L17.32 2.20Z M15.42 41.10 L15.42 58.90 L0.00 67.80 L-15.42 58.90 L-15.42 41.10 L-0.00 32.20Z M50.06 41.10 L50.06 58.90 L34.64 67.80 L19.23 58.90 L19.23 41.10 L34.64 32.20Z M15.42 -18.90 L15.42 -1.10 L0.00 7.80 L-15.42 -1.10 L-15.42 -18.90 L-0.00 -27.80Z M50.06 -18.90 L50.06 -1.10 L34.64 7.80 L19.23 -1.10 L19.23 -18.90 L34.64 -27.80Z M32.74 71.10 L32.74 88.90 L17.32 97.80 L1.91 88.90 L1.91 71.10 L17.32 62.20Z' fill='%233b72fd' fill-opacity='.10' stroke='%233b72fd' stroke-opacity='.75' stroke-width='1'/%3E%3C/svg%3E") 0 0/34.641px 60px}
+#results > .pmd-pat::before{opacity:.38;-webkit-mask:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.8) 50%,rgba(0,0,0,.6) 100%);mask:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.8) 50%,rgba(0,0,0,.6) 100%)}
+#results > .pmd-pat::after{background:radial-gradient(ellipse 60% 55% at 50% 0%,rgba(37,99,235,.14),transparent 70%),radial-gradient(ellipse 50% 50% at 95% 100%,rgba(37,99,235,.12),transparent 70%)}
