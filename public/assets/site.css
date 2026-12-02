@@ -429,3 +429,11 @@ html.pmd-intro-on body{overflow:hidden}
 #results > .pmd-pat{--hp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34.641' height='60' viewBox='0 0 34.641 60'%3E%3Cpath d='M32.74 11.10 L32.74 28.90 L17.32 37.80 L1.91 28.90 L1.91 11.10 L17.32 2.20Z M15.42 41.10 L15.42 58.90 L0.00 67.80 L-15.42 58.90 L-15.42 41.10 L-0.00 32.20Z M50.06 41.10 L50.06 58.90 L34.64 67.80 L19.23 58.90 L19.23 41.10 L34.64 32.20Z M15.42 -18.90 L15.42 -1.10 L0.00 7.80 L-15.42 -1.10 L-15.42 -18.90 L-0.00 -27.80Z M50.06 -18.90 L50.06 -1.10 L34.64 7.80 L19.23 -1.10 L19.23 -18.90 L34.64 -27.80Z M32.74 71.10 L32.74 88.90 L17.32 97.80 L1.91 88.90 L1.91 71.10 L17.32 62.20Z' fill='%233b72fd' fill-opacity='.10' stroke='%233b72fd' stroke-opacity='.75' stroke-width='1'/%3E%3C/svg%3E") 0 0/34.641px 60px}
 #results > .pmd-pat::before{opacity:.38;-webkit-mask:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.8) 50%,rgba(0,0,0,.6) 100%);mask:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.8) 50%,rgba(0,0,0,.6) 100%)}
 #results > .pmd-pat::after{background:radial-gradient(ellipse 60% 55% at 50% 0%,rgba(37,99,235,.14),transparent 70%),radial-gradient(ellipse 50% 50% at 95% 100%,rgba(37,99,235,.12),transparent 70%)}
+
+/* ===== Header line: a blue light that travels along the bottom of the header, as on the Luxury site ===== */
+#root nav.pmdh::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;box-shadow:none;
+  background:linear-gradient(90deg,transparent,#3b72fd,transparent);background-size:40% 100%;background-repeat:no-repeat;
+  animation:pmdNavLine 6s linear infinite;opacity:.9;filter:drop-shadow(0 0 6px rgba(59,114,253,.9));pointer-events:none}
+@keyframes pmdNavLine{from{background-position:-40% 0}to{background-position:140% 0}}
+@media (prefers-reduced-motion:reduce){#root nav.pmdh::after{animation:none;background-position:50% 0}}
+@media (min-width:768px){#root nav.pmdh::after{left:50%;right:auto;width:min(1120px,calc(100% - 32px));transform:translateX(-50%);bottom:-4px;height:1px}}
