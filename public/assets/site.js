@@ -288,6 +288,10 @@
     v.muted = true; v.defaultMuted = true; v.playsInline = true;
     v.addEventListener('playing', function () { hero.classList.add('pmd-hero-live'); });
     var p = v.play(); if (p && p.catch) p.catch(function () {});
+    // iPhones in Low Power Mode block autoplay until the visitor touches the page: start it on the first touch or scroll
+    function kick() { if (v.paused) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } }
+    ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function (ev) { window.addEventListener(ev, kick, { passive: true, once: true }); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
   });
 
   // ---- Gallery strip: three copies of the card set so the drift never hits a scroll clamp; drag to browse ----
