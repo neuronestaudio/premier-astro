@@ -305,3 +305,25 @@ html.pmd-intro-on body{overflow:hidden}
 #root section.pmd-hero{min-height:100vh!important}
 @media (max-width:767px){#static-hero{height:100svh!important}#root section.pmd-hero{min-height:calc(100svh - 78px)!important}}
 @media (min-width:768px){#root section.pmd-hero{align-items:center!important;padding-top:110px!important;padding-bottom:60px!important}#root section.pmd-hero > .container{margin-top:0!important}}
+
+/* ===== Title all white (italic second line keeps the blue light sweep) ===== */
+#root section.pmd-hero h1 .pmd-h-l2{
+  background-image:linear-gradient(100deg,#fff 0%,#fff 38%,#6b9bff 44%,#2563eb 48%,#dbe6ff 50%,#2563eb 52%,#6b9bff 56%,#fff 62%,#fff 100%)!important;
+  filter:drop-shadow(0 0 18px rgba(37,99,235,.22))}
+
+/* ===== Hero buttons styled like the Luxury site: flat, 8px corners, spaced capitals ===== */
+#root section.pmd-hero .pmd-hero-ctas{gap:14px!important;align-items:center}
+#root section.pmd-hero .pmd-hero-ctas a{flex:none!important;width:auto!important;max-width:none!important;height:auto!important;min-height:0!important;
+  padding:15px 26px!important;border-radius:8px!important;font-size:.78rem!important;font-weight:700!important;letter-spacing:.16em!important;text-transform:uppercase;
+  box-shadow:none!important;background-image:none!important;transition:transform .2s,background-color .2s,border-color .2s!important}
+#root section.pmd-hero .pmd-hero-ctas a.pmd-cta-hero{background-color:#2563eb!important;color:#fff!important;border:2px solid #2563eb!important}
+#root section.pmd-hero .pmd-hero-ctas a.pmd-cta-hero:hover{background-color:#3b72fd!important;border-color:#3b72fd!important;transform:translateY(-2px)}
+#root section.pmd-hero .pmd-hero-ctas a[href^="tel:"]{background:rgba(11,11,12,.35)!important;color:#fff!important;border:2px solid rgba(255,255,255,.3)!important}
+#root section.pmd-hero .pmd-hero-ctas a[href^="tel:"]:hover{background:rgba(255,255,255,.06)!important;border-color:#fff!important;transform:translateY(-2px)}
+#root section.pmd-hero .pmd-hero-ctas a svg{display:none!important}
+@media (max-width:767px){
+  #root section.pmd-hero .pmd-hero-ctas{gap:12px!important}
+  #root section.pmd-hero .pmd-hero-ctas a{min-width:58%!important;padding:13px 22px!important;font-size:.74rem!important;letter-spacing:.12em!important}
+}
+/* phone bottom bar: flat like Luxury */
+@media (max-width:768px){.pmd-mbar .pmd-mbar__book{box-shadow:none}.pmd-mbar a{font-size:13px;letter-spacing:.14em;font-weight:700}}
