@@ -417,3 +417,5 @@ html.pmd-intro-on body{overflow:hidden}
 @keyframes pmdRing{to{--pring:360deg}}
 @media (prefers-reduced-motion:reduce){.pmd-ring{animation:none}}
 .pmd-ring{padding:3px;background:conic-gradient(from var(--pring),transparent 0deg,transparent 210deg,rgba(59,114,253,.4) 270deg,#3b72fd 325deg,#e3ebff 348deg,#ffffff 354deg,transparent 360deg);filter:drop-shadow(0 0 4px #3b72fd) drop-shadow(0 0 10px rgba(59,114,253,.9))}
+/* steady glow removed (2 Dec 2026) — cards keep a plain thin edge and the running light */
+.pmd-pk__card,.pmd-pk__card:hover{border-color:rgba(255,255,255,.08)!important;box-shadow:0 24px 50px -28px rgba(0,0,0,.9)!important}
