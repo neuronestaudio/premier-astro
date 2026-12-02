@@ -272,3 +272,6 @@ html.pmd-intro-on body{overflow:hidden}
 #static-hero video::-webkit-media-controls-start-playback-button,#static-hero video::-webkit-media-controls{display:none!important;-webkit-appearance:none}
 /* italic line: room for the slant so the last letter of each line isn't clipped (iPhone "PAINT") */
 #root section.pmd-hero h1 .pmd-h-l2{padding:0 .14em!important;margin:0 -.07em!important}
+
+/* phones: the background video fills the whole first screen, like the Luxury site */
+@media (max-width:767px){#static-hero{height:100svh!important}}

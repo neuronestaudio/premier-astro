@@ -76,10 +76,11 @@ screenshots the build and scores it against the bake's screenshots.
 
 All hand-written CSS/JS lives in `public/assets/site.css` + `site.js` (bump `?v=` in `Base.astro` when they change).
 
-- **Hero video** (`src/pages/index.astro`, the `before` string): `public/assets/video/hero-reel.{webm,mp4}` is the
-  BYD ceramic reel (instagram.com/reel/DR6n1PIEdgO, 720x1280, 18 s, muted, loop). The still `<picture>` stays as first
-  paint; `site.js` fades the still out and the video in at **50 %** only once the `playing` event fires, and leaves the
-  still alone for `prefers-reduced-motion` / `saveData`.
+- **Hero video** (`src/pages/index.astro`, the `before` string): the foam-wash clip shared with the Luxury site (2 Dec 2026).
+  `public/assets/video/wash-wide.{webm,mp4}` (1280x720) for landscape screens, `wash-tall.{webm,mp4}` (720x1280) for
+  portrait, picked with `<source media="(min-aspect-ratio: 1/1)">`; posters `wash-{wide,tall}-poster.webp`. `site.js`
+  fades the video in once `playing` fires and, where autoplay is blocked (iPhone Low Power Mode), starts it on the
+  first touch/scroll. Reduced-motion / saveData keep the still.
 - **Gallery strip** (`#gallery`, homepage + every suburb page): 12 diagonal cards from `public/assets/work/*.webp`
   (720x960, cut from the originals in `assets/images`). `site.js` clones the set twice so the drift loops seamlessly;
   drag to browse; pauses off-screen and under reduced motion. The markup is generated once by a one-off script, so edit

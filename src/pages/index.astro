@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import html from '../content-html/index.html?raw';
-const before = "<div id=\"static-hero\" style=\"display: block;\">\n<video class=\"pmd-hero-video\" poster=\"/assets/video/hero-poster.webp?v=2\" autoplay muted loop playsinline preload=\"metadata\" aria-hidden=\"true\" tabindex=\"-1\"><source src=\"/assets/video/hero-reel.webm\" type=\"video/webm\"/><source src=\"/assets/video/hero-reel.mp4\" type=\"video/mp4\"/></video>\n<div class=\"hero-gradient\"></div>\n<div class=\"hero-overlay\"></div>\n</div>";
+const before = "<div id=\"static-hero\" style=\"display: block;\">\n<video class=\"pmd-hero-video\" poster=\"/assets/video/wash-wide-poster.webp\" data-poster-tall=\"/assets/video/wash-tall-poster.webp\" autoplay muted loop playsinline preload=\"metadata\" aria-hidden=\"true\" tabindex=\"-1\"><source src=\"/assets/video/wash-wide.webm\" type=\"video/webm\" media=\"(min-aspect-ratio: 1/1)\"/><source src=\"/assets/video/wash-wide.mp4\" type=\"video/mp4\" media=\"(min-aspect-ratio: 1/1)\"/><source src=\"/assets/video/wash-tall.webm\" type=\"video/webm\"/><source src=\"/assets/video/wash-tall.mp4\" type=\"video/mp4\"/></video><script>(function(){try{var v=document.querySelector('#static-hero video');if(v&&!matchMedia('(min-aspect-ratio: 1/1)').matches)v.poster=v.getAttribute('data-poster-tall')}catch(e){}})()</script>\n<div class=\"hero-gradient\"></div>\n<div class=\"hero-overlay\"></div>\n</div>";
 const after = "<svg aria-hidden=\"true\" height=\"0\" id=\"pmd-star-grad-svg\" style=\"position: absolute; width: 0px; height: 0px; overflow: hidden; pointer-events: none;\" width=\"0\"><defs><lineargradient id=\"pmdStarGrad\" x1=\"0\" x2=\"0.15\" y1=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#ffffff\"></stop><stop offset=\"40%\" stop-color=\"#eaf0f8\"></stop><stop offset=\"72%\" stop-color=\"#c4cfe0\"></stop><stop offset=\"100%\" stop-color=\"#a9b7d0\"></stop></lineargradient></defs></svg>";
 const page = {
   "title": "Premier Mobile Car Detailing & Ceramic Coatings",
@@ -101,7 +101,14 @@ const page = {
   "preloads": [
     {
       "as": "image",
-      "href": "/assets/video/hero-poster.webp?v=2",
+      "href": "/assets/video/wash-wide-poster.webp",
+      "media": "(min-aspect-ratio: 1/1)",
+      "fetchpriority": "high"
+    },
+    {
+      "as": "image",
+      "href": "/assets/video/wash-tall-poster.webp",
+      "media": "(max-aspect-ratio: 1/1)",
       "fetchpriority": "high"
     }
   ],
