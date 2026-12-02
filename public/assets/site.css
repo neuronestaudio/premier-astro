@@ -452,3 +452,6 @@ html.pmd-hero-reveal #root section.pmd-hero .pmd-hero-ctas{transition-delay:.2s}
 /* header logo stays hidden during the intro, then fades in as the intro dissolves */
 #root nav.pmdh .pmdh__logo{transition:opacity .6s cubic-bezier(.22,1,.36,1) .15s}
 html.pmd-intro-on #root nav.pmdh .pmdh__logo{opacity:0;transition:none}
+/* header logo: slower, softer fade-in after the intro */
+#root nav.pmdh .pmdh__logo{transition:opacity 1.4s cubic-bezier(.4,0,.2,1) .35s,filter 1.4s cubic-bezier(.4,0,.2,1) .35s}
+html.pmd-intro-on #root nav.pmdh .pmdh__logo{opacity:0;filter:blur(2px);transition:none}
