@@ -467,3 +467,10 @@ html.pmd-intro-on #root nav.pmdh .pmdh__logo{opacity:0;filter:blur(2px);transiti
 #root nav.pmdh .pmdh__logo{transition:opacity .25s ease,filter .25s ease}
 html.pmd-logo-wait #root nav.pmdh .pmdh__logo{opacity:0;filter:none;transition:none}
 html.pmd-intro-on:not(.pmd-logo-wait) #root nav.pmdh .pmdh__logo{opacity:1;filter:none}
+
+/* header logo: a touch bigger and a little lower (header only) */
+#root nav.pmdh .pmdh__mark img{height:52px!important}
+#root nav.pmdh .pmdh__logo{transform:translateY(5px)}
+@media (max-width:1100px) and (min-width:768px){#root nav.pmdh .pmdh__mark img{height:43px!important}}
+@media (max-width:767px){#root nav.pmdh .pmdh__mark img{height:36px!important}#root nav.pmdh .pmdh__logo{transform:translateY(4px)}}
+@media (max-width:360px){#root nav.pmdh .pmdh__mark img{height:31px!important}}
