@@ -174,9 +174,9 @@
 #root nav.pmdh .pmdh__mark img{height:46px!important;width:auto!important;display:block}
 /* blue light running along the letter edges, left to right every few seconds */
 .pmdh__mark::before,.pmdh__mark::after{content:"";position:absolute;inset:0;pointer-events:none}
-.pmdh__mark::before{z-index:1;background:linear-gradient(100deg,transparent 36%,rgba(1,186,255,.55) 44%,#01baff 48%,#dff7ff 50%,#01baff 52%,rgba(1,186,255,.55) 56%,transparent 64%);background-size:320% 100%;background-position:-40% 0;-webkit-mask:url(/assets/brand/premier-logo-edge.png) center/100% 100% no-repeat;mask:url(/assets/brand/premier-logo-edge.png) center/100% 100% no-repeat;filter:drop-shadow(0 0 5px rgba(1,186,255,.9));animation:pmdhEdge 4.5s ease-in-out infinite 1.5s}
+.pmdh__mark::before{z-index:1;background:linear-gradient(100deg,transparent 36%,rgba(57,114,253,.55) 44%,#3972fd 48%,#e3ebff 50%,#3972fd 52%,rgba(57,114,253,.55) 56%,transparent 64%);background-size:320% 100%;background-position:-40% 0;-webkit-mask:url(/assets/brand/premier-logo-edge.png) center/100% 100% no-repeat;mask:url(/assets/brand/premier-logo-edge.png) center/100% 100% no-repeat;filter:drop-shadow(0 0 5px rgba(57,114,253,.9));animation:pmdhEdge 4.5s ease-in-out infinite 1.5s}
 /* the blue slashes and line glow */
-.pmdh__mark::after{z-index:2;background:#5fd4ff;-webkit-mask:url(/assets/brand/premier-logo-blue.png) center/100% 100% no-repeat;mask:url(/assets/brand/premier-logo-blue.png) center/100% 100% no-repeat;filter:drop-shadow(0 0 4px rgba(1,186,255,1)) drop-shadow(0 0 10px rgba(1,186,255,.8));animation:pmdhGlow 2.6s ease-in-out infinite}
+.pmdh__mark::after{z-index:2;background:#5b8cff;-webkit-mask:url(/assets/brand/premier-logo-blue.png) center/100% 100% no-repeat;mask:url(/assets/brand/premier-logo-blue.png) center/100% 100% no-repeat;filter:drop-shadow(0 0 4px rgba(57,114,253,1)) drop-shadow(0 0 10px rgba(57,114,253,.8));animation:pmdhGlow 2.6s ease-in-out infinite}
 @keyframes pmdhEdge{0%,25%{background-position:-40% 0}75%,100%{background-position:140% 0}}
 @keyframes pmdhGlow{0%,100%{opacity:.5}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.pmdh__mark::before{animation:none;opacity:0}.pmdh__mark::after{animation:none;opacity:.8}}
@@ -202,15 +202,15 @@
 
 /* ===== Homepage logo intro (blur-in, slash glow, edge light, line, write-on tagline) ===== */
 .pmd-intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;cursor:pointer;
-  background:radial-gradient(ellipse 60% 45% at 50% 48%,rgba(1,186,255,.10),transparent 70%),radial-gradient(ellipse 50% 40% at 85% 95%,rgba(1,186,255,.14),transparent 70%),rgba(8,11,22,.88);
+  background:radial-gradient(ellipse 60% 45% at 50% 48%,rgba(57,114,253,.10),transparent 70%),radial-gradient(ellipse 50% 40% at 85% 95%,rgba(57,114,253,.14),transparent 70%),rgba(8,11,22,.88);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:opacity .75s ease,visibility .75s,backdrop-filter .75s}
 .pmd-intro__in{position:relative;display:flex;flex-direction:column;align-items:center;width:min(560px,82vw);transition:filter .75s ease,transform .75s ease,opacity .75s ease}
 .pmd-intro__word{position:relative;display:block;width:100%;opacity:0;filter:blur(14px);transform:scale(1.08);animation:piWord .8s cubic-bezier(.2,.8,.2,1) forwards .15s}
 .pmd-intro__word img{display:block;width:100%;height:auto}
 .pi-edge,.pi-blue{position:absolute;inset:0;pointer-events:none;opacity:0}
-.pi-blue{background:#5fd4ff;-webkit-mask:url(/assets/brand/premier-word-blue.png) center/100% 100% no-repeat;mask:url(/assets/brand/premier-word-blue.png) center/100% 100% no-repeat;filter:drop-shadow(0 0 8px rgba(1,186,255,1)) drop-shadow(0 0 22px rgba(1,186,255,1)) drop-shadow(0 0 40px rgba(1,186,255,.7));animation:piBlue 2.2s ease-in-out forwards .7s}
-.pi-edge{background:linear-gradient(100deg,transparent 30%,rgba(1,186,255,.6) 40%,#01baff 46%,#e6faff 50%,#01baff 54%,rgba(1,186,255,.6) 60%,transparent 70%);background-size:260% 100%;background-position:-40% 0;-webkit-mask:url(/assets/brand/premier-word-edge.png) center/100% 100% no-repeat;mask:url(/assets/brand/premier-word-edge.png) center/100% 100% no-repeat;filter:drop-shadow(0 0 6px rgba(1,186,255,1)) drop-shadow(0 0 16px rgba(1,186,255,.8));animation:piEdge 1.8s ease-in-out forwards .85s}
-.pmd-intro__line{display:block;height:4px;width:0;margin:12px 0 12px;background:#01baff;box-shadow:0 0 14px #01baff,0 0 30px rgba(1,186,255,.6);animation:piLine .6s ease forwards .7s}
+.pi-blue{background:#5b8cff;-webkit-mask:url(/assets/brand/premier-word-blue.png) center/100% 100% no-repeat;mask:url(/assets/brand/premier-word-blue.png) center/100% 100% no-repeat;filter:drop-shadow(0 0 8px rgba(57,114,253,1)) drop-shadow(0 0 22px rgba(57,114,253,1)) drop-shadow(0 0 40px rgba(57,114,253,.7));animation:piBlue 2.2s ease-in-out forwards .7s}
+.pi-edge{background:linear-gradient(100deg,transparent 30%,rgba(57,114,253,.6) 40%,#3972fd 46%,#e3ebff 50%,#3972fd 54%,rgba(57,114,253,.6) 60%,transparent 70%);background-size:260% 100%;background-position:-40% 0;-webkit-mask:url(/assets/brand/premier-word-edge.png) center/100% 100% no-repeat;mask:url(/assets/brand/premier-word-edge.png) center/100% 100% no-repeat;filter:drop-shadow(0 0 6px rgba(57,114,253,1)) drop-shadow(0 0 16px rgba(57,114,253,.8));animation:piEdge 1.8s ease-in-out forwards .85s}
+.pmd-intro__line{display:block;height:4px;width:0;margin:12px 0 12px;background:#3972fd;box-shadow:0 0 14px #3972fd,0 0 30px rgba(57,114,253,.6);animation:piLine .6s ease forwards .7s}
 .pmd-intro__tag{display:block;width:100%;height:auto;clip-path:inset(0 100% 0 0);animation:piWrite 1s cubic-bezier(.6,0,.3,1) forwards .95s}
 .pmd-intro__place{position:relative;display:flex;margin-top:24px;font-size:.72rem;font-weight:700;letter-spacing:.36em;text-transform:uppercase;color:#cfd6dc;white-space:nowrap}
 .pmd-intro__place span{display:inline-block;opacity:0;transform:translateY(10px);filter:blur(6px);animation:piChar .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(1.35s + var(--i) * .035s)}
