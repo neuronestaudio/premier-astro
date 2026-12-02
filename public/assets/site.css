@@ -486,3 +486,8 @@ html.pmd-intro-on:not(.pmd-logo-wait) #root nav.pmdh .pmdh__logo{opacity:1;filte
 .pmd-pat--5{--hp:repeating-linear-gradient(45deg,transparent 0 14px,rgba(59,114,253,.55) 14px 15px),repeating-linear-gradient(-45deg,transparent 0 14px,rgba(59,114,253,.55) 14px 15px)}
 .pmd-pat--8{--hp:repeating-conic-gradient(from 0deg at 50% 50%,rgba(59,114,253,.6) 0deg 1deg,transparent 1deg 8deg)}
 #root section[class*="py-24"]:not([class*="bg-card"]):has(> .pmd-pat)::after{display:none!important}
+
+/* hex on Our Services and Before & After: partial coverage again (fades from one corner, like the other patterns) */
+#services > .pmd-pat::before,#results > .pmd-pat::before{opacity:.45;-webkit-mask:var(--hm);mask:var(--hm)}
+#services > .pmd-pat::after,#results > .pmd-pat::after{background:var(--hg)}
+#results > .pmd-pat{--hm:radial-gradient(ellipse 60% 75% at 8% 88%,#000 0%,rgba(0,0,0,.35) 45%,transparent 75%);--hg:radial-gradient(ellipse 60% 70% at 8% 90%,rgba(37,99,235,.14),transparent 70%)}
