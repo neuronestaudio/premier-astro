@@ -15,7 +15,6 @@ const right = [['/about', 'About'], ['/warranties', 'Warranties']];
 <nav class="fixed top-0 z-50 w-full bg-transparent border-b border-white/10 pmdh" data-pmdnav={home ? undefined : '1'}>
 <div class="container pmdh__in">
   <div class="pmdh__side pmdh__side--l">
-    <a class="pmdh__book-m pmd-book-cta" href="/booking">Book Now</a>
     {left.map(([href, label]) => <a class="pmdh__link hover:text-primary transition-colors" href={href}>{label}</a>)}
   </div>
   <a class="pmdh__logo" href="/" aria-label="Premier Car Detailing and Ceramic Coatings home">
@@ -23,7 +22,6 @@ const right = [['/about', 'About'], ['/warranties', 'Warranties']];
   </a>
   <div class="pmdh__side pmdh__side--r">
     {right.map(([href, label]) => <a class="pmdh__link hover:text-primary transition-colors" href={href}>{label}</a>)}
-    <a class="pmdh__book bg-primary text-primary-foreground hover:bg-primary/90 pmd-book-cta" href="/booking">Book Now</a>
     <button aria-label="Menu" id="pmd-mburger" type="button"><span></span><span></span><span></span></button>
   </div>
 </div>

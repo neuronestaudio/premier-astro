@@ -177,9 +177,6 @@
 .pmdh__logo{display:block;justify-self:center;line-height:0}
 .pmdh__mark{position:relative;display:inline-block;line-height:0}
 #root nav.pmdh .pmdh__mark img{height:46px!important;width:auto!important;display:block}
-#root nav.pmdh .pmdh__book{display:inline-flex;align-items:center;height:42px;padding:0 22px;border-radius:9999px;font-size:.9rem;font-weight:600;white-space:nowrap;margin-left:auto;box-shadow:0 8px 24px -8px rgba(37,99,235,.6);transition:transform .2s,background-color .2s}
-#root nav.pmdh .pmdh__book:hover{transform:translateY(-1px)}
-.pmdh__book-m{display:none}
 /* blue light running along the letter edges, left to right every few seconds */
 .pmdh__mark::before,.pmdh__mark::after{content:"";position:absolute;inset:0;pointer-events:none}
 .pmdh__mark::before{z-index:1;background:linear-gradient(100deg,transparent 36%,rgba(1,186,255,.55) 44%,#01baff 48%,#dff7ff 50%,#01baff 52%,rgba(1,186,255,.55) 56%,transparent 64%);background-size:320% 100%;background-position:-40% 0;-webkit-mask:url(/assets/brand/premier-logo-edge.png) center/100% 100% no-repeat;mask:url(/assets/brand/premier-logo-edge.png) center/100% 100% no-repeat;filter:drop-shadow(0 0 5px rgba(1,186,255,.9));animation:pmdhEdge 4.5s ease-in-out infinite 1.5s}
@@ -201,14 +198,12 @@
 }
 @media (max-width:767px){
   #root nav.pmdh > .pmdh__in{height:72px;gap:10px;padding-left:14px;padding-right:14px}
-  .pmdh__link,#root nav.pmdh .pmdh__book{display:none}
+  .pmdh__link{display:none}
   .pmdh__side--l{justify-content:flex-start}
   .pmdh__side--r{justify-content:flex-end}
   #root nav.pmdh .pmdh__mark img{height:32px!important}
-  #root nav.pmdh .pmdh__book-m{display:inline-flex;align-items:center;height:34px!important;min-height:34px!important;padding:0 12px!important;font-size:12.5px!important;font-weight:600;border-radius:9999px!important;white-space:nowrap;color:#fff;background:hsl(var(--primary));box-shadow:0 6px 18px -6px rgba(37,99,235,.7)}
   #root nav.pmdh #pmd-mburger{margin-left:0;width:40px;height:40px}
 }
-@media (max-width:360px){#root nav.pmdh .pmdh__mark img{height:26px!important}#root nav.pmdh .pmdh__book-m{padding:0 9px!important;font-size:11.5px!important}}
 
 /* ===== Homepage logo intro (blur-in, slash glow, edge light, line, write-on tagline) ===== */
 .pmd-intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;cursor:pointer;
