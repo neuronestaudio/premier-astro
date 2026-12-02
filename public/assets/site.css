@@ -474,3 +474,7 @@ html.pmd-intro-on:not(.pmd-logo-wait) #root nav.pmdh .pmdh__logo{opacity:1;filte
 @media (max-width:1100px) and (min-width:768px){#root nav.pmdh .pmdh__mark img{height:43px!important}}
 @media (max-width:767px){#root nav.pmdh .pmdh__mark img{height:36px!important}#root nav.pmdh .pmdh__logo{transform:translateY(4px)}}
 @media (max-width:360px){#root nav.pmdh .pmdh__mark img{height:31px!important}}
+
+/* patterns added site-wide by site.js: swap the old carbon weave for the new style on those sections */
+#root section.pmd-pat-on.pmd-navycarbon::before{display:none!important}
+#root section.pmd-pat-on.pmd-navycarbon{background-color:#080B16!important}

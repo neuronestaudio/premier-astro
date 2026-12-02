@@ -77,6 +77,25 @@
     intro.addEventListener('click', finish);
   });
 
+  // ---- background patterns on every page (same rotating set as the homepage / Luxury site) ----
+  // Adds <div class="pmd-pat pmd-pat--N pmd-patm--M"> to each plain section. Photo/video headers,
+  // hidden sections and sections that already have one (the homepage's are in its HTML) are skipped.
+  ready(function () {
+    var secs = document.querySelectorAll('#root section, main section'), n = 0;
+    Array.prototype.forEach.call(secs, function (sec) {
+      if (sec.querySelector(':scope > .pmd-pat')) { n++; return; }
+      if (sec.offsetParent === null && getComputedStyle(sec).position !== 'fixed') return;
+      if (sec.classList.contains('pmd-hero') || /min-h-\[(9|10)\dvh\]/.test(sec.className)) return;
+      if (sec.querySelector(':scope > .absolute.inset-0 img, :scope > .absolute.inset-0 video, :scope > div > video')) return;
+      var d = document.createElement('div');
+      d.className = 'pmd-pat pmd-pat--' + (n % 8 + 1) + ' pmd-patm--' + (n % 4 + 1);
+      d.setAttribute('aria-hidden', 'true');
+      sec.insertBefore(d, sec.firstChild);
+      sec.classList.add('pmd-pat-on');
+      n++;
+    });
+  });
+
   // ---- header: invisible at the top, glass bar once scrolled ----
   ready(function () {
     var nav = document.querySelector('nav.pmdh');
