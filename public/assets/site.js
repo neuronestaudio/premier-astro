@@ -39,7 +39,7 @@
 
   function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
 
-  // ---- homepage logo intro: once per session, ~3 s, tap to skip (markup: Intro.astro) ----
+  // ---- homepage logo intro: once per session, ~1.5 s, tap to skip (markup: Intro.astro) ----
   ready(function () {
     var intro = document.getElementById('pmd-intro');
     if (!intro) return;
@@ -51,9 +51,9 @@
       if (done) return; done = true;
       intro.classList.add('done');
       document.documentElement.classList.remove('pmd-intro-on');
-      setTimeout(function () { if (intro.parentNode) intro.parentNode.removeChild(intro); }, 900);
+      setTimeout(function () { if (intro.parentNode) intro.parentNode.removeChild(intro); }, 500);
     }
-    setTimeout(finish, 3000);
+    setTimeout(finish, 1500);
     intro.addEventListener('click', finish);
   });
 
