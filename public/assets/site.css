@@ -341,3 +341,5 @@ html.pmd-intro-on body{overflow:hidden}
 #root section.pmd-hero .pmd-hero-ctas a.pmd-cta-ghost{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 #root section.pmd-hero .pmd-hero-ctas a{display:inline-flex!important;align-items:center;justify-content:center;height:52px!important;padding:0 26px!important;line-height:1!important}
 @media (max-width:767px){#root section.pmd-hero .pmd-hero-ctas a{height:48px!important;padding:0 22px!important}}
+#root section.pmd-hero .pmd-hero-ctas a[style*="display: none"]{display:none!important}
+@media (max-width:767px){#root section.pmd-hero .pmd-hero-ctas a{width:62%!important;min-width:0!important}}
