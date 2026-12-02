@@ -467,14 +467,3 @@ html.pmd-intro-on #root nav.pmdh .pmdh__logo{opacity:0;filter:blur(2px);transiti
 #root nav.pmdh .pmdh__logo{transition:opacity .25s ease,filter .25s ease}
 html.pmd-logo-wait #root nav.pmdh .pmdh__logo{opacity:0;filter:none;transition:none}
 html.pmd-intro-on:not(.pmd-logo-wait) #root nav.pmdh .pmdh__logo{opacity:1;filter:none}
-
-/* intro backdrop: the same blue hex as Our Services, across the whole screen */
-.pmd-intro::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34.641' height='60' viewBox='0 0 34.641 60'%3E%3Cpath d='M32.74 11.10 L32.74 28.90 L17.32 37.80 L1.91 28.90 L1.91 11.10 L17.32 2.20Z M15.42 41.10 L15.42 58.90 L0.00 67.80 L-15.42 58.90 L-15.42 41.10 L-0.00 32.20Z M50.06 41.10 L50.06 58.90 L34.64 67.80 L19.23 58.90 L19.23 41.10 L34.64 32.20Z M15.42 -18.90 L15.42 -1.10 L0.00 7.80 L-15.42 -1.10 L-15.42 -18.90 L-0.00 -27.80Z M50.06 -18.90 L50.06 -1.10 L34.64 7.80 L19.23 -1.10 L19.23 -18.90 L34.64 -27.80Z M32.74 71.10 L32.74 88.90 L17.32 97.80 L1.91 88.90 L1.91 71.10 L17.32 62.20Z' fill='%233b72fd' fill-opacity='.10' stroke='%233b72fd' stroke-opacity='.75' stroke-width='1'/%3E%3C/svg%3E") 0 0/34.641px 60px;opacity:.38;
-  -webkit-mask:radial-gradient(ellipse 90% 80% at 50% 45%,#000 0%,rgba(0,0,0,.75) 55%,rgba(0,0,0,.45) 100%);mask:radial-gradient(ellipse 90% 80% at 50% 45%,#000 0%,rgba(0,0,0,.75) 55%,rgba(0,0,0,.45) 100%)}
-
-/* header logo: a touch bigger and a little lower (header only) */
-#root nav.pmdh .pmdh__mark img{height:52px!important}
-#root nav.pmdh .pmdh__logo{transform:translateY(5px)}
-@media (max-width:1100px) and (min-width:768px){#root nav.pmdh .pmdh__mark img{height:43px!important}}
-@media (max-width:767px){#root nav.pmdh .pmdh__mark img{height:36px!important}#root nav.pmdh .pmdh__logo{transform:translateY(4px)}}
-@media (max-width:360px){#root nav.pmdh .pmdh__mark img{height:31px!important}}
