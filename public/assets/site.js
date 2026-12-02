@@ -39,6 +39,24 @@
 
   function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
 
+  // ---- homepage logo intro: once per session, ~3 s, tap to skip (markup: Intro.astro) ----
+  ready(function () {
+    var intro = document.getElementById('pmd-intro');
+    if (!intro) return;
+    try { sessionStorage.setItem('pmd-intro', '1'); } catch (e) {}
+    var v = document.querySelector('.pmd-hero-video');
+    if (v) { try { v.currentTime = 0; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+    var done = false;
+    function finish() {
+      if (done) return; done = true;
+      intro.classList.add('done');
+      document.documentElement.classList.remove('pmd-intro-on');
+      setTimeout(function () { if (intro.parentNode) intro.parentNode.removeChild(intro); }, 900);
+    }
+    setTimeout(finish, 3000);
+    intro.addEventListener('click', finish);
+  });
+
   // ---- mobile drawer (markup is in the page; we only open/close it) ----
   ready(function () {
     var burger = document.getElementById('pmd-mburger'), d = document.getElementById('pmd-mdrawer');

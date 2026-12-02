@@ -1,0 +1,16 @@
+---
+// Homepage logo intro: PREMIER blurs in, the blue slashes flash, a blue light runs
+// along the letter edges, the blue line grows, the tagline writes on, then
+// "South East Melbourne & Beyond" appears letter by letter. Plays once per browser
+// session, ~3 s, tap to skip, never for prefers-reduced-motion. Driven by site.js.
+const place = 'South East Melbourne & Beyond';
+---
+<div class="pmd-intro" id="pmd-intro" aria-hidden="true">
+  <div class="pmd-intro__in">
+    <span class="pmd-intro__word"><img src="/assets/brand/premier-word.webp" alt="" width="1040" height="129" /><i class="pi-edge"></i><i class="pi-blue"></i></span>
+    <span class="pmd-intro__line"></span>
+    <img class="pmd-intro__tag" src="/assets/brand/premier-tag.webp" alt="" width="1040" height="36" />
+    <span class="pmd-intro__place">{[...place].map((c, i) => <span style={`--i:${i}`}>{c === ' ' ? ' ' : c}</span>)}</span>
+  </div>
+</div>
+<script is:inline>try{if(sessionStorage.getItem('pmd-intro')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches){document.getElementById('pmd-intro').remove()}else{document.documentElement.classList.add('pmd-intro-on')}}catch(e){var n=document.getElementById('pmd-intro');n&&n.remove()}</script>
