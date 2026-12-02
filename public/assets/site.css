@@ -449,3 +449,6 @@ html.pmd-hero-reveal #root section.pmd-hero .pmd-eyebrow,html.pmd-hero-reveal #r
 html.pmd-hero-reveal #root section.pmd-hero h1.pmd-hero-h1{transition-delay:.1s}
 html.pmd-hero-reveal #root section.pmd-hero .pmd-hero-ctas{transition-delay:.2s}
 @media (prefers-reduced-motion:reduce){.pmd-intro{display:none}}
+/* header logo stays hidden during the intro, then fades in as the intro dissolves */
+#root nav.pmdh .pmdh__logo{transition:opacity .6s cubic-bezier(.22,1,.36,1) .15s}
+html.pmd-intro-on #root nav.pmdh .pmdh__logo{opacity:0;transition:none}
