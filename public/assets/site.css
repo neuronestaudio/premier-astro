@@ -257,3 +257,13 @@ html.pmd-intro-on body{overflow:hidden}
   #root section.pmd-hero .pmd-hero-ctas a[href^="tel:"]{background:rgba(5,7,13,.55)!important;border:2px solid rgba(255,255,255,.3)!important}
   #root section.pmd-hero .pmd-hero-modes,#root section.pmd-hero .pmd-social-hero{display:none!important}
 }
+
+/* ===== Invisible header at the top of the page; a dark glass bar fades in once you scroll (2 Dec 2026) ===== */
+#root nav.pmdh{transition:background-color .35s ease,box-shadow .35s ease;border-bottom-color:transparent!important}
+#root nav.pmdh > .pmdh__in{transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease,backdrop-filter .35s ease}
+#root nav.pmdh:not(.is-scrolled) > .pmdh__in{background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#root nav.pmdh:not(.is-scrolled) .pmdh__link{text-shadow:0 1px 10px rgba(0,0,0,.55)}
+@media (max-width:767px){
+  #root nav.pmdh{background:transparent!important}
+  #root nav.pmdh.is-scrolled{background:rgba(8,11,22,.88)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
+}

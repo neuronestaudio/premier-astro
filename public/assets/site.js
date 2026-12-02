@@ -57,6 +57,15 @@
     intro.addEventListener('click', finish);
   });
 
+  // ---- header: invisible at the top, glass bar once scrolled ----
+  ready(function () {
+    var nav = document.querySelector('nav.pmdh');
+    if (!nav) return;
+    var on = false;
+    function check() { var s = (window.scrollY || document.documentElement.scrollTop || 0) > 40; if (s !== on) { on = s; nav.classList.toggle('is-scrolled', s); } }
+    window.addEventListener('scroll', check, { passive: true }); check();
+  });
+
   // ---- mobile drawer (markup is in the page; we only open/close it) ----
   ready(function () {
     var burger = document.getElementById('pmd-mburger'), d = document.getElementById('pmd-mdrawer');
