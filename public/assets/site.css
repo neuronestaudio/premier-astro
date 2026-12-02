@@ -327,3 +327,13 @@ html.pmd-intro-on body{overflow:hidden}
 }
 /* phone bottom bar: flat like Luxury */
 @media (max-width:768px){.pmd-mbar .pmd-mbar__book{box-shadow:none}.pmd-mbar a{font-size:13px;letter-spacing:.14em;font-weight:700}}
+
+/* ===== Title: plain white, with a thin blue slash of light passing through every ~7 s ===== */
+#root section.pmd-hero h1 .pmd-hero-mono{
+  background-image:linear-gradient(110deg,#fff 0%,#fff 46%,#5b8cff 48.2%,#2563eb 49.2%,#dbe6ff 50%,#2563eb 50.8%,#5b8cff 51.8%,#fff 54%,#fff 100%)!important;
+  background-size:300% 100%!important;background-repeat:no-repeat!important;
+  filter:none!important;animation:pmdSlash 7s cubic-bezier(.5,0,.3,1) infinite 1s!important}
+#root section.pmd-hero h1 .pmd-h-l2{animation-delay:1.25s!important}
+@keyframes pmdSlash{0%{background-position:100% 0}28%,100%{background-position:0% 0}}
+@media (prefers-reduced-motion:reduce){#root section.pmd-hero h1 .pmd-hero-mono{animation:none!important;background-position:0 0!important}}
+.pmd-eyebrow{color:#fff!important}
