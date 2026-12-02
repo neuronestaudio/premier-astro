@@ -232,3 +232,18 @@ html.pmd-intro-on body{overflow:hidden}
 @keyframes piUnder{to{transform:scaleX(1)}}
 @media (max-width:480px){.pmd-intro__place{font-size:.6rem;letter-spacing:.24em}}
 @media (prefers-reduced-motion:reduce){.pmd-intro{display:none}}
+
+/* ===== Homepage hero heading: blue light sweeping through white text (2 Dec 2026) ===== */
+#root section.pmd-hero h1 .pmd-hero-mono{
+  background-image:linear-gradient(100deg,#fff 0%,#fff 38%,#7fd8ff 44%,#01baff 48%,#e6f8ff 50%,#01baff 52%,#7fd8ff 56%,#fff 62%,#fff 100%)!important;
+  background-size:250% 100%!important;background-repeat:no-repeat!important;
+  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;
+  filter:drop-shadow(0 0 18px rgba(1,186,255,.22));
+  animation:pmdBlueSweep 4s ease-in-out infinite!important}
+@keyframes pmdBlueSweep{0%,15%{background-position:100% 0}80%,100%{background-position:0% 0}}
+@media (prefers-reduced-motion:reduce){#root section.pmd-hero h1 .pmd-hero-mono{animation:none!important;background-position:50% 0!important}}
+/* phones: hero heading sits at the top, centred */
+@media (max-width:767px){
+  #root section.pmd-hero{align-items:flex-start!important;padding-top:112px!important}
+  #root section.pmd-hero > .container{margin-top:0!important}
+}
