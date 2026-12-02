@@ -478,3 +478,11 @@ html.pmd-intro-on:not(.pmd-logo-wait) #root nav.pmdh .pmdh__logo{opacity:1;filte
 /* patterns added site-wide by site.js: swap the old carbon weave for the new style on those sections */
 #root section.pmd-pat-on.pmd-navycarbon::before{display:none!important}
 #root section.pmd-pat-on.pmd-navycarbon{background-color:#080B16!important}
+
+/* ===== Patterns: match the Luxury set exactly and let them show (3 Dec 2026) =====
+   Luxury order: 1 hex, 2 slanted lines, 3 dashes, 4 dots, 5 criss-cross, 6 grid, 7 chevrons, 8 radial burst.
+   The old all-over honeycomb texture is switched off on sections that carry a pattern, so each section
+   shows its own pattern instead of everything reading as hex. */
+.pmd-pat--5{--hp:repeating-linear-gradient(45deg,transparent 0 14px,rgba(59,114,253,.55) 14px 15px),repeating-linear-gradient(-45deg,transparent 0 14px,rgba(59,114,253,.55) 14px 15px)}
+.pmd-pat--8{--hp:repeating-conic-gradient(from 0deg at 50% 50%,rgba(59,114,253,.6) 0deg 1deg,transparent 1deg 8deg)}
+#root section[class*="py-24"]:not([class*="bg-card"]):has(> .pmd-pat)::after{display:none!important}
