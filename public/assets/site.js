@@ -39,7 +39,9 @@
 
   function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
 
-  // ---- homepage logo intro: once per session, ~2.2 s, tap to skip (markup: Intro.astro) ----
+  // ---- homepage logo intro: once per session, tap to skip (markup: Intro.astro) ----
+  // ~1.7 s of logo animation, then the logo glides up and shrinks into the header logo's spot
+  // while the dark backdrop fades and the hero text fades up; then the real header logo takes over.
   ready(function () {
     var intro = document.getElementById('pmd-intro');
     if (!intro) return;
@@ -47,13 +49,29 @@
     var v = document.querySelector('.pmd-hero-video');
     if (v) { try { v.currentTime = 0; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
     var root = document.documentElement, done = false;
+    function cleanup() {
+      root.classList.remove('pmd-logo-wait', 'pmd-intro-on');
+      if (intro.parentNode) intro.parentNode.removeChild(intro);
+      setTimeout(function () { root.classList.remove('pmd-hero-reveal'); }, 800);
+    }
     function finish() {
       if (done) return; done = true;
-      intro.classList.add('done');
-      // hero text fades up in turn while the intro dissolves
-      root.classList.add('pmd-hero-reveal');
-      requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('pmd-intro-on'); }); });
-      setTimeout(function () { if (intro.parentNode) intro.parentNode.removeChild(intro); root.classList.remove('pmd-hero-reveal'); }, 1000);
+      var logo = intro.querySelector('.pmd-intro__logo');
+      var target = document.querySelector('nav.pmdh .pmdh__mark img');
+      // backdrop fades, page and hero text come in
+      intro.classList.add('moving');
+      // hero text waits until the logo has cleared it, then fades up
+      setTimeout(function () {
+        root.classList.add('pmd-hero-reveal');
+        requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('pmd-intro-on'); }); });
+      }, 450);
+      if (!logo || !target || !target.getBoundingClientRect().width) { intro.classList.add('done'); setTimeout(cleanup, 600); return; }
+      var a = logo.getBoundingClientRect(), t = target.getBoundingClientRect();
+      var s = t.width / a.width;
+      logo.style.transform = 'translate(' + (t.left - a.left) + 'px,' + (t.top - a.top) + 'px) scale(' + s + ')';
+      // as it lands, cross-fade to the real header logo
+      setTimeout(function () { root.classList.remove('pmd-logo-wait'); intro.classList.add('landed'); }, 820);
+      setTimeout(cleanup, 1150);
     }
     setTimeout(finish, 1700);
     intro.addEventListener('click', finish);

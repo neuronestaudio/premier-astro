@@ -455,3 +455,15 @@ html.pmd-intro-on #root nav.pmdh .pmdh__logo{opacity:0;transition:none}
 /* header logo: slower, softer fade-in after the intro */
 #root nav.pmdh .pmdh__logo{transition:opacity 1.4s cubic-bezier(.4,0,.2,1) .35s,filter 1.4s cubic-bezier(.4,0,.2,1) .35s}
 html.pmd-intro-on #root nav.pmdh .pmdh__logo{opacity:0;filter:blur(2px);transition:none}
+
+/* ===== Intro ending: the logo glides up from the middle into the header (3 Dec 2026) ===== */
+.pmd-intro__logo{display:block;width:100%;transform-origin:0 0;will-change:transform}
+.pmd-intro.moving{pointer-events:none;background-color:transparent;transition:background-color .7s cubic-bezier(.4,0,.2,1)}
+.pmd-intro.moving::before,.pmd-intro.moving::after{opacity:0;transition:opacity .6s cubic-bezier(.4,0,.2,1)}
+.pmd-intro.moving .pmd-intro__line,.pmd-intro.moving .pmd-intro__place,.pmd-intro.moving .pmd-intro__pen{opacity:0!important;transition:opacity .25s ease-out}
+.pmd-intro.moving .pmd-intro__logo{transition:transform .85s cubic-bezier(.65,0,.35,1),opacity .25s ease}
+.pmd-intro.landed .pmd-intro__logo{opacity:0}
+/* the real header logo waits until the moving logo lands, then cross-fades in */
+#root nav.pmdh .pmdh__logo{transition:opacity .25s ease,filter .25s ease}
+html.pmd-logo-wait #root nav.pmdh .pmdh__logo{opacity:0;filter:none;transition:none}
+html.pmd-intro-on:not(.pmd-logo-wait) #root nav.pmdh .pmdh__logo{opacity:1;filter:none}

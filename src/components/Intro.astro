@@ -1,15 +1,17 @@
 ---
 // Homepage logo intro, modelled on the Formula site's (3 Dec 2026): PREMIER blurs into focus,
 // "Car detailing and ceramic coatings" writes on behind a glowing pen tip, a short blue line and
-// the spaced tagline fade in, then it dissolves into the page while the hero text fades up.
+// the spaced tagline fade in, then the logo glides up into the header while the page fades in.
 // ~2.2 s, once per browser session, tap to skip, never for prefers-reduced-motion. Driven by site.js.
 ---
 <div class="pmd-intro" id="pmd-intro" aria-hidden="true">
   <div class="pmd-intro__in">
+    <span class="pmd-intro__logo">
     <span class="pmd-intro__word"><img src="/assets/brand/premier-word.webp?v=2" alt="" width="1040" height="129" /></span>
     <span class="pmd-intro__tagw"><img class="pmd-intro__tag" src="/assets/brand/premier-tag.webp" alt="" width="1040" height="36" /><i class="pmd-intro__pen"></i></span>
+    </span>
     <span class="pmd-intro__line"></span>
     <span class="pmd-intro__place">South East Melbourne · Mobile</span>
   </div>
 </div>
-<script is:inline>try{if(sessionStorage.getItem('pmd-intro')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches){document.getElementById('pmd-intro').remove()}else{document.documentElement.classList.add('pmd-intro-on')}}catch(e){var n=document.getElementById('pmd-intro');n&&n.remove()}</script>
+<script is:inline>try{if(sessionStorage.getItem('pmd-intro')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches){document.getElementById('pmd-intro').remove()}else{document.documentElement.classList.add('pmd-intro-on','pmd-logo-wait')}}catch(e){var n=document.getElementById('pmd-intro');n&&n.remove()}</script>
