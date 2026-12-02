@@ -39,21 +39,23 @@
 
   function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
 
-  // ---- homepage logo intro: once per session, ~1.5 s, tap to skip (markup: Intro.astro) ----
+  // ---- homepage logo intro: once per session, ~2.2 s, tap to skip (markup: Intro.astro) ----
   ready(function () {
     var intro = document.getElementById('pmd-intro');
     if (!intro) return;
     try { sessionStorage.setItem('pmd-intro', '1'); } catch (e) {}
     var v = document.querySelector('.pmd-hero-video');
     if (v) { try { v.currentTime = 0; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
-    var done = false;
+    var root = document.documentElement, done = false;
     function finish() {
       if (done) return; done = true;
       intro.classList.add('done');
-      document.documentElement.classList.remove('pmd-intro-on');
-      setTimeout(function () { if (intro.parentNode) intro.parentNode.removeChild(intro); }, 600);
+      // hero text fades up in turn while the intro dissolves
+      root.classList.add('pmd-hero-reveal');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('pmd-intro-on'); }); });
+      setTimeout(function () { if (intro.parentNode) intro.parentNode.removeChild(intro); root.classList.remove('pmd-hero-reveal'); }, 1000);
     }
-    setTimeout(finish, 1500);
+    setTimeout(finish, 1700);
     intro.addEventListener('click', finish);
   });
 

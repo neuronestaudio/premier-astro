@@ -200,33 +200,7 @@
   #root nav.pmdh #pmd-mburger{margin-left:0;width:40px;height:40px}
 }
 
-/* ===== Homepage logo intro (blur-in, slash glow, edge light, line, write-on tagline) ===== */
-.pmd-intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;cursor:pointer;
-  background:radial-gradient(ellipse 60% 45% at 50% 48%,rgba(57,114,253,.10),transparent 70%),radial-gradient(ellipse 50% 40% at 85% 95%,rgba(57,114,253,.14),transparent 70%),rgba(8,11,22,.88);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:opacity 0.375s ease,visibility 0.375s,backdrop-filter 0.375s}
-.pmd-intro__in{position:relative;display:flex;flex-direction:column;align-items:center;width:min(560px,82vw);transition:filter 0.375s ease,transform 0.375s ease,opacity 0.375s ease}
-.pmd-intro__word{position:relative;display:block;width:100%;opacity:0;filter:blur(14px);transform:scale(1.08);animation:piWord 0.4s cubic-bezier(.2,.8,.2,1) forwards 0.075s}
-.pmd-intro__word img{display:block;width:100%;height:auto}
-.pi-edge,.pi-blue{position:absolute;inset:0;pointer-events:none;opacity:0}
-.pi-blue{background:#5b8cff;-webkit-mask:url(/assets/brand/premier-word-blue.png) center/100% 100% no-repeat;mask:url(/assets/brand/premier-word-blue.png) center/100% 100% no-repeat;filter:drop-shadow(0 0 8px rgba(57,114,253,1)) drop-shadow(0 0 22px rgba(57,114,253,1)) drop-shadow(0 0 40px rgba(57,114,253,.7));animation:piBlue 1.1s ease-in-out forwards 0.35s}
-.pi-edge{background:linear-gradient(100deg,transparent 30%,rgba(57,114,253,.6) 40%,#3972fd 46%,#e3ebff 50%,#3972fd 54%,rgba(57,114,253,.6) 60%,transparent 70%);background-size:260% 100%;background-position:-40% 0;-webkit-mask:url(/assets/brand/premier-word-edge.png) center/100% 100% no-repeat;mask:url(/assets/brand/premier-word-edge.png) center/100% 100% no-repeat;filter:drop-shadow(0 0 6px rgba(57,114,253,1)) drop-shadow(0 0 16px rgba(57,114,253,.8));animation:piEdge 0.9s ease-in-out forwards 0.425s}
-.pmd-intro__line{display:block;height:4px;width:0;margin:12px 0 12px;background:#3972fd;box-shadow:0 0 14px #3972fd,0 0 30px rgba(57,114,253,.6);animation:piLine 0.3s ease forwards 0.35s}
-.pmd-intro__tag{display:block;width:100%;height:auto;clip-path:inset(0 100% 0 0);animation:piWrite 0.5s cubic-bezier(.6,0,.3,1) forwards 0.475s}
-.pmd-intro__place{position:relative;display:flex;margin-top:24px;font-size:.72rem;font-weight:700;letter-spacing:.36em;text-transform:uppercase;color:#cfd6dc;white-space:nowrap}
-.pmd-intro__place span{display:inline-block;opacity:0;transform:translateY(10px);filter:blur(6px);animation:piChar 0.45s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(0.675s + var(--i) * 0.0175s)}
-.pmd-intro__place::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-8px;height:1px;background:linear-gradient(90deg,transparent,#2563eb,transparent);transform:scaleX(0);animation:piUnder 0.35s ease forwards 1.05s}
-.pmd-intro.done{opacity:0;visibility:hidden;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);pointer-events:none}
-.pmd-intro.done .pmd-intro__in{filter:blur(10px);transform:scale(.96);opacity:0}
-html.pmd-intro-on body{overflow:hidden}
-@keyframes piWord{to{opacity:1;filter:blur(0);transform:none}}
-@keyframes piBlue{0%{opacity:0}18%{opacity:1}36%{opacity:.35}54%{opacity:1}72%{opacity:.45}90%,100%{opacity:1}}
-@keyframes piEdge{0%{opacity:1;background-position:-60% 0}92%{opacity:1}100%{opacity:0;background-position:160% 0}}
-@keyframes piLine{to{width:100%}}
-@keyframes piWrite{to{clip-path:inset(0 0 0 0)}}
-@keyframes piChar{0%{opacity:0;transform:translateY(10px);filter:blur(6px);color:#cfd6dc}55%{opacity:1;transform:none;filter:blur(0);color:#3b72fd;text-shadow:0 0 12px rgba(37,99,235,.8)}100%{opacity:1;transform:none;filter:blur(0);color:#cfd6dc;text-shadow:none}}
-@keyframes piUnder{to{transform:scaleX(1)}}
-@media (max-width:480px){.pmd-intro__place{font-size:.6rem;letter-spacing:.24em}}
-@media (prefers-reduced-motion:reduce){.pmd-intro{display:none}}
+
 
 /* ===== Homepage hero heading: blue light sweeping through white text (2 Dec 2026) ===== */
 #root section.pmd-hero h1 .pmd-hero-mono{
@@ -438,28 +412,40 @@ html.pmd-intro-on body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){#root nav.pmdh::after{animation:none;background-position:50% 0}}
 @media (min-width:768px){#root nav.pmdh::after{left:50%;right:auto;width:min(1120px,calc(100% - 32px));transform:translateX(-50%);bottom:-4px;height:1px}}
 
-/* ===== Logo intro, smoothed (3 Dec 2026): same steps, same ~1.5 s.
-   - one soft ease-out curve everywhere, steps overlap so nothing starts/stops abruptly
-   - blue slashes glow up once and settle (no on/off flicker)
-   - lighter blurs, GPU-friendly (will-change), no live backdrop blur over the playing video
-   - fade-out is opacity only ===== */
-.pmd-intro{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-  background:radial-gradient(ellipse 60% 45% at 50% 48%,rgba(57,114,253,.10),transparent 70%),rgba(8,11,22,.94)!important;
-  transition:opacity .45s cubic-bezier(.4,0,.2,1),visibility .45s!important}
-.pmd-intro.done{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.pmd-intro__in{transition:opacity .45s cubic-bezier(.4,0,.2,1),transform .45s cubic-bezier(.4,0,.2,1)!important;will-change:opacity,transform}
-.pmd-intro.done .pmd-intro__in{filter:none!important;transform:scale(.98)!important}
-.pmd-intro__word{filter:blur(8px);transform:scale(1.04);will-change:opacity,filter,transform;
-  animation:piWord .5s cubic-bezier(.22,1,.36,1) forwards .05s!important}
-.pi-blue{animation:piBlueSoft .9s cubic-bezier(.4,0,.2,1) forwards .3s!important;will-change:opacity}
-@keyframes piBlueSoft{0%{opacity:0}45%{opacity:1}100%{opacity:.85}}
-.pi-edge{animation:piEdgeSoft .8s cubic-bezier(.45,0,.25,1) forwards .35s!important;will-change:background-position,opacity}
-@keyframes piEdgeSoft{0%{opacity:0;background-position:-60% 0}15%{opacity:1}85%{opacity:1}100%{opacity:0;background-position:160% 0}}
-.pmd-intro__line{animation:piLine .45s cubic-bezier(.22,1,.36,1) forwards .3s!important}
-.pmd-intro__tag{animation:piWrite .55s cubic-bezier(.22,1,.36,1) forwards .42s!important}
-.pmd-intro__place span{filter:blur(3px);transform:translateY(6px);will-change:opacity,transform;
-  animation:piCharSoft .5s cubic-bezier(.22,1,.36,1) forwards!important;animation-delay:calc(.6s + var(--i) * .015s)!important}
-@keyframes piCharSoft{0%{opacity:0;transform:translateY(6px);filter:blur(3px);color:#cfd6dc}
-  60%{opacity:1;transform:none;filter:blur(0);color:#6b9bff}100%{opacity:1;transform:none;filter:blur(0);color:#cfd6dc}}
-.pmd-intro__place::after{animation:piUnder .45s cubic-bezier(.22,1,.36,1) forwards .95s!important}
-.pmd-intro{background:radial-gradient(ellipse 60% 45% at 50% 48%,rgba(57,114,253,.12),transparent 70%),#080B16!important}
+
+
+/* ===== Homepage logo intro (3 Dec 2026), modelled on the Formula site's intro:
+   logo blurs into focus -> short blue line -> spaced tagline fades in -> "Car detailing and ceramic
+   coatings" writes on left to right behind a glowing pen tip -> brief hold -> dissolves into the page
+   while the hero text fades up in turn. ~2.2 s. Header stays visible on top. Markup: Intro.astro; timing: site.js. ===== */
+.pmd-intro{position:fixed;inset:0;z-index:45;display:grid;place-items:center;cursor:pointer;background:#080B16;
+  transition:opacity .5s cubic-bezier(.4,0,.2,1),visibility .5s}
+.pmd-intro::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34.641' height='60' viewBox='0 0 34.641 60'%3E%3Cpath d='M32.74 11.10 L32.74 28.90 L17.32 37.80 L1.91 28.90 L1.91 11.10 L17.32 2.20Z M15.42 41.10 L15.42 58.90 L0.00 67.80 L-15.42 58.90 L-15.42 41.10 L-0.00 32.20Z M50.06 41.10 L50.06 58.90 L34.64 67.80 L19.23 58.90 L19.23 41.10 L34.64 32.20Z M15.42 -18.90 L15.42 -1.10 L0.00 7.80 L-15.42 -1.10 L-15.42 -18.90 L-0.00 -27.80Z M50.06 -18.90 L50.06 -1.10 L34.64 7.80 L19.23 -1.10 L19.23 -18.90 L34.64 -27.80Z M32.74 71.10 L32.74 88.90 L17.32 97.80 L1.91 88.90 L1.91 71.10 L17.32 62.20Z' fill='none' stroke='%233b72fd' stroke-opacity='.5' stroke-width='1'/%3E%3C/svg%3E") 0 0/34.641px 60px;opacity:.14;
+  -webkit-mask:radial-gradient(ellipse 70% 60% at 50% 45%,#000,transparent 85%);mask:radial-gradient(ellipse 70% 60% at 50% 45%,#000,transparent 85%)}
+.pmd-intro::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 80% 35% at 50% 100%,rgba(37,99,235,.22),transparent 70%),radial-gradient(ellipse 60% 40% at 50% 45%,rgba(37,99,235,.07),transparent 70%)}
+.pmd-intro__in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:min(440px,56vw);margin-top:-6vh}
+.pmd-intro__word{display:block;width:100%;opacity:0;filter:blur(10px);will-change:opacity,filter;animation:piFocus .45s cubic-bezier(.22,1,.36,1) forwards}
+.pmd-intro__word img{display:block;width:100%;height:auto}
+.pmd-intro__tagw{position:relative;display:block;width:100%;margin-top:5%}
+.pmd-intro__tag{display:block;width:100%;height:auto;clip-path:inset(-20% 100% -20% 0);animation:piPen .85s cubic-bezier(.45,.05,.35,1) forwards .5s}
+.pmd-intro__pen{position:absolute;top:50%;left:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#fff 0%,#9db8ff 35%,rgba(59,114,253,.35) 60%,transparent 72%);filter:blur(1.5px);
+  animation:piPenTip .85s cubic-bezier(.45,.05,.35,1) forwards .5s}
+.pmd-intro__line{display:block;height:2px;width:0;margin-top:9%;border-radius:2px;background:linear-gradient(90deg,transparent,#3b72fd,transparent);
+  box-shadow:0 0 10px rgba(59,114,253,.7);animation:piShort .4s cubic-bezier(.22,1,.36,1) forwards .35s}
+.pmd-intro__place{margin-top:7%;font-size:clamp(8px,1.9vw,11px);font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:#8b93a7;white-space:nowrap;
+  opacity:0;animation:piFade .45s ease-out forwards .55s}
+.pmd-intro.done{opacity:0;visibility:hidden;pointer-events:none}
+html.pmd-intro-on body{overflow:hidden}
+@keyframes piFocus{to{opacity:1;filter:blur(0)}}
+@keyframes piPen{to{clip-path:inset(-20% 0 -20% 0)}}
+@keyframes piPenTip{0%{left:0;opacity:0}8%{opacity:1}88%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes piShort{to{width:16%}}
+@keyframes piFade{to{opacity:1}}
+/* hero text fades up in turn as the intro dissolves (only when the intro played) */
+html.pmd-intro-on #root section.pmd-hero .pmd-eyebrow,html.pmd-intro-on #root section.pmd-hero h1.pmd-hero-h1,html.pmd-intro-on #root section.pmd-hero .pmd-hero-ctas{opacity:0;transform:translateY(14px)}
+html.pmd-hero-reveal #root section.pmd-hero .pmd-eyebrow,html.pmd-hero-reveal #root section.pmd-hero h1.pmd-hero-h1,html.pmd-hero-reveal #root section.pmd-hero .pmd-hero-ctas{transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
+html.pmd-hero-reveal #root section.pmd-hero h1.pmd-hero-h1{transition-delay:.1s}
+html.pmd-hero-reveal #root section.pmd-hero .pmd-hero-ctas{transition-delay:.2s}
+@media (prefers-reduced-motion:reduce){.pmd-intro{display:none}}
