@@ -291,3 +291,17 @@ html.pmd-intro-on body{overflow:hidden}
 @media (min-width:768px){
   #root section.pmd-hero .pmd-hero-ctas a{height:50px!important;font-size:.95rem!important;max-width:200px!important}
 }
+
+/* ===== Hero video shown the same way as the Luxury site (2 Dec 2026):
+   full-strength video, slightly desaturated, one soft vignette (lighter in the middle,
+   darker at the edges) plus short fades at the top and bottom ===== */
+#static-hero .pmd-hero-video{opacity:1!important;filter:saturate(.75) contrast(1.05)}
+#static-hero .hero-gradient,#static-hero .hero-overlay{display:none!important}
+#static-hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 75% 65% at 50% 50%,rgba(8,11,22,.55),rgba(8,11,22,.88)),
+             linear-gradient(0deg,#080B16 0%,transparent 28%),
+             linear-gradient(180deg,rgba(8,11,22,.7) 0%,transparent 22%)}
+#static-hero{height:100vh!important}
+#root section.pmd-hero{min-height:100vh!important}
+@media (max-width:767px){#static-hero{height:100svh!important}#root section.pmd-hero{min-height:calc(100svh - 78px)!important}}
+@media (min-width:768px){#root section.pmd-hero{align-items:center!important;padding-top:110px!important;padding-bottom:60px!important}#root section.pmd-hero > .container{margin-top:0!important}}
