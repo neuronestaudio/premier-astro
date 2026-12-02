@@ -214,7 +214,7 @@
 .pmd-intro__tag{display:block;width:100%;height:auto;clip-path:inset(0 100% 0 0);animation:piWrite 1s cubic-bezier(.6,0,.3,1) forwards .95s}
 .pmd-intro__place{position:relative;display:flex;margin-top:24px;font-size:.72rem;font-weight:700;letter-spacing:.36em;text-transform:uppercase;color:#cfd6dc;white-space:nowrap}
 .pmd-intro__place span{display:inline-block;opacity:0;transform:translateY(10px);filter:blur(6px);animation:piChar .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(1.35s + var(--i) * .035s)}
-.pmd-intro__place::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-8px;height:1px;background:linear-gradient(90deg,transparent,#01baff,transparent);transform:scaleX(0);animation:piUnder .7s ease forwards 2.1s}
+.pmd-intro__place::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-8px;height:1px;background:linear-gradient(90deg,transparent,#2563eb,transparent);transform:scaleX(0);animation:piUnder .7s ease forwards 2.1s}
 .pmd-intro.done{opacity:0;visibility:hidden;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);pointer-events:none}
 .pmd-intro.done .pmd-intro__in{filter:blur(10px);transform:scale(.96);opacity:0}
 html.pmd-intro-on body{overflow:hidden}
@@ -223,30 +223,30 @@ html.pmd-intro-on body{overflow:hidden}
 @keyframes piEdge{0%{opacity:1;background-position:-60% 0}92%{opacity:1}100%{opacity:0;background-position:160% 0}}
 @keyframes piLine{to{width:100%}}
 @keyframes piWrite{to{clip-path:inset(0 0 0 0)}}
-@keyframes piChar{0%{opacity:0;transform:translateY(10px);filter:blur(6px);color:#cfd6dc}55%{opacity:1;transform:none;filter:blur(0);color:#01baff;text-shadow:0 0 12px rgba(1,186,255,.8)}100%{opacity:1;transform:none;filter:blur(0);color:#cfd6dc;text-shadow:none}}
+@keyframes piChar{0%{opacity:0;transform:translateY(10px);filter:blur(6px);color:#cfd6dc}55%{opacity:1;transform:none;filter:blur(0);color:#3b72fd;text-shadow:0 0 12px rgba(37,99,235,.8)}100%{opacity:1;transform:none;filter:blur(0);color:#cfd6dc;text-shadow:none}}
 @keyframes piUnder{to{transform:scaleX(1)}}
 @media (max-width:480px){.pmd-intro__place{font-size:.6rem;letter-spacing:.24em}}
 @media (prefers-reduced-motion:reduce){.pmd-intro{display:none}}
 
 /* ===== Homepage hero heading: blue light sweeping through white text (2 Dec 2026) ===== */
 #root section.pmd-hero h1 .pmd-hero-mono{
-  background-image:linear-gradient(100deg,#fff 0%,#fff 38%,#7fd8ff 44%,#01baff 48%,#e6f8ff 50%,#01baff 52%,#7fd8ff 56%,#fff 62%,#fff 100%)!important;
+  background-image:linear-gradient(100deg,#fff 0%,#fff 38%,#6b9bff 44%,#2563eb 48%,#dbe6ff 50%,#2563eb 52%,#6b9bff 56%,#fff 62%,#fff 100%)!important;
   background-size:250% 100%!important;background-repeat:no-repeat!important;
   -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;
-  filter:drop-shadow(0 0 18px rgba(1,186,255,.22));
+  filter:drop-shadow(0 0 18px rgba(37,99,235,.22));
   animation:pmdBlueSweep 4s ease-in-out infinite!important}
 @keyframes pmdBlueSweep{0%,15%{background-position:100% 0}80%,100%{background-position:0% 0}}
 @media (prefers-reduced-motion:reduce){#root section.pmd-hero h1 .pmd-hero-mono{animation:none!important;background-position:50% 0!important}}
 
 /* ===== Homepage hero laid out like the Luxury site (2 Dec 2026) ===== */
-.pmd-eyebrow{margin:0 0 18px;font-size:.85rem;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:#01baff}
+.pmd-eyebrow{margin:0 0 18px;font-size:.85rem;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:#3972fd}
 #root section.pmd-hero h1.pmd-hero-h1{max-width:none;line-height:1}
 #root section.pmd-hero h1 .pmd-h-l2{font-style:italic;
-  background-image:linear-gradient(100deg,#01baff 0%,#01baff 38%,#7fd8ff 45%,#e6f8ff 50%,#7fd8ff 55%,#01baff 62%,#01baff 100%)!important;
-  filter:drop-shadow(0 0 18px rgba(1,186,255,.35));animation-delay:.6s!important}
+  background-image:linear-gradient(100deg,#3972fd 0%,#3972fd 38%,#6b9bff 45%,#dbe6ff 50%,#6b9bff 55%,#3972fd 62%,#3972fd 100%)!important;
+  filter:drop-shadow(0 0 18px rgba(37,99,235,.35));animation-delay:.6s!important}
 @media (max-width:767px){
   /* blue light line under the header, like Luxury */
-  #root nav.pmdh::after{content:"";position:absolute;left:55%;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,#01baff 60%,#01baff);box-shadow:0 0 10px rgba(1,186,255,.8)}
+  #root nav.pmdh::after{content:"";position:absolute;left:55%;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,#2563eb 60%,#2563eb);box-shadow:0 0 10px rgba(37,99,235,.8)}
   #root section.pmd-hero{min-height:calc(100svh - 78px)!important;align-items:center!important;padding-top:96px!important;padding-bottom:40px!important}
   #root section.pmd-hero > .container{margin-top:0!important;margin-bottom:0!important}
   .pmd-eyebrow{font-size:.64rem;letter-spacing:.15em;margin-bottom:16px;white-space:nowrap}
