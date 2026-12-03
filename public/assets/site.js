@@ -95,6 +95,17 @@
       if (sec.querySelector(':scope > .absolute.inset-0 img, :scope > .absolute.inset-0 video, :scope > div > video')) return;
       sec.classList.add('pmd-flow');
     });
+    // start the hex layer at the first see-through section, so it never covers a header
+    // (the homepage video sits behind the page and must stay visible)
+    function place() {
+      var firstFlow = null;
+      Array.prototype.some.call(host.querySelectorAll(':scope > .pmd-flow'), function (el) { if (el.offsetHeight > 0) { firstFlow = el; return true; } return false; });
+      d.style.top = firstFlow ? firstFlow.offsetTop + 'px' : '0';
+    }
+    place();
+    window.addEventListener('load', place);
+    window.addEventListener('resize', place, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(place).observe(host);
   });
 
   // ---- header: invisible at the top, glass bar once scrolled ----
