@@ -81,7 +81,7 @@
   // Adds <div class="pmd-pat pmd-pat--N pmd-patm--M"> to each plain section. Photo/video headers,
   // hidden sections and sections that already have one (the homepage's are in its HTML) are skipped.
   ready(function () {
-    var secs = document.querySelectorAll('#root section, main section'), n = 0;
+    var secs = document.querySelectorAll('#root section, main section, #root footer, body > footer'), n = 0;
     Array.prototype.forEach.call(secs, function (sec) {
       if (sec.querySelector(':scope > .pmd-pat')) { n++; return; }
       if (sec.offsetParent === null && getComputedStyle(sec).position !== 'fixed') return;

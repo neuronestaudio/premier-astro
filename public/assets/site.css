@@ -498,3 +498,17 @@ html.pmd-intro-on:not(.pmd-logo-wait) #root nav.pmdh .pmdh__logo{opacity:1;filte
 /* old carbon weave off wherever a hex pattern sits (homepage gallery strip included) */
 #root section.pmd-navycarbon:has(> .pmd-pat)::before{display:none!important}
 #root section.pmd-navycarbon:has(> .pmd-pat){background-color:#080B16!important}
+
+/* ===== Hex with no gaps (3 Dec 2026): each section carries hex in two opposite corners, alternating,
+   so the bottom of one section meets the top of the next with hex on the same side. Footer included. ===== */
+.pmd-patm--1,.pmd-patm--3,#results > .pmd-pat{
+  --hm:radial-gradient(ellipse 65% 70% at 100% 0%,#000 0%,rgba(0,0,0,.4) 45%,transparent 75%),radial-gradient(ellipse 65% 70% at 0% 100%,#000 0%,rgba(0,0,0,.4) 45%,transparent 75%);
+  --hg:radial-gradient(ellipse 55% 60% at 100% 0%,rgba(37,99,235,.13),transparent 70%),radial-gradient(ellipse 55% 60% at 0% 100%,rgba(37,99,235,.13),transparent 70%)}
+.pmd-patm--2,.pmd-patm--4{
+  --hm:radial-gradient(ellipse 65% 70% at 0% 0%,#000 0%,rgba(0,0,0,.4) 45%,transparent 75%),radial-gradient(ellipse 65% 70% at 100% 100%,#000 0%,rgba(0,0,0,.4) 45%,transparent 75%);
+  --hg:radial-gradient(ellipse 55% 60% at 0% 0%,rgba(37,99,235,.13),transparent 70%),radial-gradient(ellipse 55% 60% at 100% 100%,rgba(37,99,235,.13),transparent 70%)}
+#root footer:has(> .pmd-pat){position:relative;isolation:isolate}
+/* narrow sections (e.g. the homepage FAQ column): hex spans the full screen width, not just the column */
+#root section.max-w-3xl:has(> .pmd-pat){overflow:visible!important}
+#root section.max-w-3xl > .pmd-pat{left:50%;right:auto;width:100vw;transform:translateX(-50%)}
+html,body{overflow-x:clip}
