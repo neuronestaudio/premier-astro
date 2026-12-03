@@ -491,3 +491,10 @@ html.pmd-intro-on:not(.pmd-logo-wait) #root nav.pmdh .pmdh__logo{opacity:1;filte
 #services > .pmd-pat::before,#results > .pmd-pat::before{opacity:.45;-webkit-mask:var(--hm);mask:var(--hm)}
 #services > .pmd-pat::after,#results > .pmd-pat::after{background:var(--hg)}
 #results > .pmd-pat{--hm:radial-gradient(ellipse 60% 75% at 8% 88%,#000 0%,rgba(0,0,0,.35) 45%,transparent 75%);--hg:radial-gradient(ellipse 60% 70% at 8% 90%,rgba(37,99,235,.14),transparent 70%)}
+
+/* ===== Hex only, site-wide (3 Dec 2026): every section's pattern is the partial hex.
+   The corner it fades from still rotates (top-right, left edge, bottom-right, top-centre). ===== */
+.pmd-pat.pmd-pat--1,.pmd-pat.pmd-pat--2,.pmd-pat.pmd-pat--3,.pmd-pat.pmd-pat--4,.pmd-pat.pmd-pat--5,.pmd-pat.pmd-pat--6,.pmd-pat.pmd-pat--7,.pmd-pat.pmd-pat--8,#results > .pmd-pat{--hp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34.641' height='60' viewBox='0 0 34.641 60'%3E%3Cpath d='M32.74 11.10 L32.74 28.90 L17.32 37.80 L1.91 28.90 L1.91 11.10 L17.32 2.20Z M15.42 41.10 L15.42 58.90 L0.00 67.80 L-15.42 58.90 L-15.42 41.10 L-0.00 32.20Z M50.06 41.10 L50.06 58.90 L34.64 67.80 L19.23 58.90 L19.23 41.10 L34.64 32.20Z M15.42 -18.90 L15.42 -1.10 L0.00 7.80 L-15.42 -1.10 L-15.42 -18.90 L-0.00 -27.80Z M50.06 -18.90 L50.06 -1.10 L34.64 7.80 L19.23 -1.10 L19.23 -18.90 L34.64 -27.80Z M32.74 71.10 L32.74 88.90 L17.32 97.80 L1.91 88.90 L1.91 71.10 L17.32 62.20Z' fill='%233b72fd' fill-opacity='.10' stroke='%233b72fd' stroke-opacity='.75' stroke-width='1'/%3E%3C/svg%3E") 0 0/34.641px 60px}
+/* old carbon weave off wherever a hex pattern sits (homepage gallery strip included) */
+#root section.pmd-navycarbon:has(> .pmd-pat)::before{display:none!important}
+#root section.pmd-navycarbon:has(> .pmd-pat){background-color:#080B16!important}
