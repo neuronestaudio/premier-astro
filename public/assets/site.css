@@ -512,3 +512,36 @@ html.pmd-intro-on:not(.pmd-logo-wait) #root nav.pmdh .pmdh__logo{opacity:1;filte
 #root section.max-w-3xl:has(> .pmd-pat){overflow:visible!important}
 #root section.max-w-3xl > .pmd-pat{left:50%;right:auto;width:100vw;transform:translateX(-50%)}
 html,body{overflow-x:clip}
+
+/* ===== Continuous hex (3 Dec 2026): one hex layer behind the whole page instead of one per section,
+   so sections flow into each other with no hard edges. The hex drifts side to side down the page
+   (right, then left, repeating every ~1800px, ~1300px on phones) with a soft blue glow. ===== */
+.pmd-pat{display:none!important}
+.pmd-hexhost{position:relative;isolation:isolate}
+.pmd-hexbg{position:absolute;inset:0;z-index:-1;pointer-events:none;background:#080B16}
+.pmd-hexbg::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34.641' height='60' viewBox='0 0 34.641 60'%3E%3Cpath d='M32.74 11.10 L32.74 28.90 L17.32 37.80 L1.91 28.90 L1.91 11.10 L17.32 2.20Z M15.42 41.10 L15.42 58.90 L0.00 67.80 L-15.42 58.90 L-15.42 41.10 L-0.00 32.20Z M50.06 41.10 L50.06 58.90 L34.64 67.80 L19.23 58.90 L19.23 41.10 L34.64 32.20Z M15.42 -18.90 L15.42 -1.10 L0.00 7.80 L-15.42 -1.10 L-15.42 -18.90 L-0.00 -27.80Z M50.06 -18.90 L50.06 -1.10 L34.64 7.80 L19.23 -1.10 L19.23 -18.90 L34.64 -27.80Z M32.74 71.10 L32.74 88.90 L17.32 97.80 L1.91 88.90 L1.91 71.10 L17.32 62.20Z' fill='%233b72fd' fill-opacity='.10' stroke='%233b72fd' stroke-opacity='.75' stroke-width='1'/%3E%3C/svg%3E") 0 0/34.641px 60px;opacity:.42;
+  -webkit-mask:radial-gradient(ellipse 60% 470px at 100% 450px,#000 0%,rgba(0,0,0,.4) 50%,transparent 85%) 0 0/100% 1800px repeat-y,
+               radial-gradient(ellipse 60% 470px at 0% 1350px,#000 0%,rgba(0,0,0,.4) 50%,transparent 85%) 0 0/100% 1800px repeat-y;
+          mask:radial-gradient(ellipse 60% 470px at 100% 450px,#000 0%,rgba(0,0,0,.4) 50%,transparent 85%) 0 0/100% 1800px repeat-y,
+               radial-gradient(ellipse 60% 470px at 0% 1350px,#000 0%,rgba(0,0,0,.4) 50%,transparent 85%) 0 0/100% 1800px repeat-y}
+.pmd-hexbg::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 50% 420px at 100% 450px,rgba(37,99,235,.13),transparent 70%) 0 0/100% 1800px repeat-y,
+             radial-gradient(ellipse 50% 420px at 0% 1350px,rgba(37,99,235,.13),transparent 70%) 0 0/100% 1800px repeat-y}
+@media (max-width:767px){
+  .pmd-hexbg::before{
+    -webkit-mask:radial-gradient(ellipse 85% 340px at 100% 325px,#000 0%,rgba(0,0,0,.4) 50%,transparent 85%) 0 0/100% 1300px repeat-y,
+                 radial-gradient(ellipse 85% 340px at 0% 975px,#000 0%,rgba(0,0,0,.4) 50%,transparent 85%) 0 0/100% 1300px repeat-y;
+            mask:radial-gradient(ellipse 85% 340px at 100% 325px,#000 0%,rgba(0,0,0,.4) 50%,transparent 85%) 0 0/100% 1300px repeat-y,
+                 radial-gradient(ellipse 85% 340px at 0% 975px,#000 0%,rgba(0,0,0,.4) 50%,transparent 85%) 0 0/100% 1300px repeat-y}
+  .pmd-hexbg::after{background:radial-gradient(ellipse 80% 300px at 100% 325px,rgba(37,99,235,.13),transparent 70%) 0 0/100% 1300px repeat-y,
+                               radial-gradient(ellipse 80% 300px at 0% 975px,rgba(37,99,235,.13),transparent 70%) 0 0/100% 1300px repeat-y}
+}
+/* plain sections and the footer go see-through over it: no section backgrounds, textures or divider lines */
+#root .pmd-flow{background:transparent!important;background-image:none!important;border-top-color:transparent!important;border-bottom-color:transparent!important}
+#root .pmd-flow::before,#root .pmd-flow::after{display:none!important}
+.pmd-hexbg::before{opacity:.5}
+@media (max-width:767px){.pmd-hexbg::before{opacity:.6}}
+/* see-through must beat older section-specific backgrounds (svc section, navy-carbon sections, etc.) */
+html body #root section.pmd-flow.pmd-flow.pmd-flow,html body #root footer.pmd-flow.pmd-flow.pmd-flow{background:transparent!important;background-image:none!important;background-color:transparent!important;border-top-color:transparent!important;border-bottom-color:transparent!important}
+html body #root section.pmd-flow.pmd-flow.pmd-flow::before,html body #root section.pmd-flow.pmd-flow.pmd-flow::after,html body #root footer.pmd-flow.pmd-flow.pmd-flow::before,html body #root footer.pmd-flow.pmd-flow.pmd-flow::after{display:none!important}
+html body #root section#results.pmd-flow.pmd-flow{background:transparent!important;background-color:transparent!important}

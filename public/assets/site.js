@@ -77,22 +77,23 @@
     intro.addEventListener('click', finish);
   });
 
-  // ---- background patterns on every page (same rotating set as the homepage / Luxury site) ----
-  // Adds <div class="pmd-pat pmd-pat--N pmd-patm--M"> to each plain section. Photo/video headers,
-  // hidden sections and sections that already have one (the homepage's are in its HTML) are skipped.
+  // ---- one continuous hex layer behind the whole page (sections flow into each other) ----
+  // A single <div class="pmd-hexbg"> sits behind every section of the page; plain sections are
+  // transparent over it, photo/video headers stay solid on top. Styles: site.css "continuous hex".
   ready(function () {
-    var secs = document.querySelectorAll('#root section, main section, #root footer, body > footer'), n = 0;
-    Array.prototype.forEach.call(secs, function (sec) {
-      if (sec.querySelector(':scope > .pmd-pat')) { n++; return; }
-      if (sec.offsetParent === null && getComputedStyle(sec).position !== 'fixed') return;
+    var first = document.querySelector('#root section, main section');
+    if (!first || !first.parentElement) return;
+    var host = first.parentElement;
+    if (host.querySelector(':scope > .pmd-hexbg')) return;
+    host.classList.add('pmd-hexhost');
+    var d = document.createElement('div');
+    d.className = 'pmd-hexbg'; d.setAttribute('aria-hidden', 'true');
+    host.insertBefore(d, host.firstChild);
+    // mark plain sections (not photo/video headers) so they go transparent over the hex
+    Array.prototype.forEach.call(host.querySelectorAll(':scope > section, :scope > footer'), function (sec) {
       if (sec.classList.contains('pmd-hero') || /min-h-\[(9|10)\dvh\]/.test(sec.className)) return;
       if (sec.querySelector(':scope > .absolute.inset-0 img, :scope > .absolute.inset-0 video, :scope > div > video')) return;
-      var d = document.createElement('div');
-      d.className = 'pmd-pat pmd-pat--' + (n % 8 + 1) + ' pmd-patm--' + (n % 4 + 1);
-      d.setAttribute('aria-hidden', 'true');
-      sec.insertBefore(d, sec.firstChild);
-      sec.classList.add('pmd-pat-on');
-      n++;
+      sec.classList.add('pmd-flow');
     });
   });
 
